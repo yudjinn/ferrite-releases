@@ -209,6 +209,25 @@ New files another program puts in a synced vault wait for you: a note says how m
 
 **What's new** in each update is under Settings → Changelog, and in [CHANGELOG.md](../CHANGELOG.md).
 
+## Updates
+
+**On a computer,** Ferrite looks for a new version once a day and when it starts. When there is one, a note at the top of the window says so.
+
+- **Linux (AppImage):** choose **Update now**. Ferrite downloads the new version, checks that it really comes from Ferrite and arrived complete, and puts it in place of the old one; then choose **Restart now**. If Ferrite can't replace its own file (for example, you installed it some other way), the note offers **Download** instead.
+- **Windows:** choose **Download** and run the installer. It updates Ferrite where it is installed. Windows may say "Windows protected your PC" because the installer isn't signed: choose **More info**, then **Run anyway**.
+
+Updating never signs you out, and your vaults, settings and themes stay as they are.
+
+**Settings → Updates** shows which version you have and has **Check now**. Turn off **Check for new versions automatically** to stop the daily check. New versions are downloaded from GitHub, which sees your computer's IP address when Ferrite checks; nothing about your account or your notes is sent.
+
+**In a browser,** when the server has a new version of Ferrite, a note says "A new version of Ferrite is ready" with **Reload**. Ferrite never reloads by itself, so you can finish what you're typing first.
+
+**On Android,** install the new version when you get it.
+
+**"This version of Ferrite is too old for your sync server."** A sync server can ask for a newer app. Ferrite then says so, with a link to the new version. Your notes stay on your device and nothing is lost; syncing starts again once you've updated.
+
+All versions are on the [downloads page](https://github.com/yudjinn/ferrite-releases/releases).
+
 ## Under the hood
 
 For the curious. You never need any of this.

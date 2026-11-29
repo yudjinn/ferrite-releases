@@ -18,6 +18,18 @@ The server does see:
   and shares. This is true of 0.1.6; hiding vault and share names from the
   server is being worked on.
 
+Apps from 0.1.7 on also tell the server which version of Ferrite they are
+(a number such as 0.1.7, not which device or system), so the server can say
+when an app is too old for it. The server doesn't keep it.
+
+## Update checks
+
+The desktop app looks for new versions once a day and when it starts, on
+GitHub, where the downloads are, never on your sync server. GitHub sees your
+computer's IP address and the app's version when it checks; nothing about
+your account or your notes is sent. Settings → Updates turns the check off.
+The Android app doesn't check by itself.
+
 ## Your recovery phrase
 
 When you create an account you get a recovery phrase. It is the only way back

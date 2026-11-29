@@ -24,12 +24,26 @@ This repository holds Ferrite's **downloads**, its **guide** and its
 
 ## Downloads
 
-Downloads will be published under
-[Releases](../../releases). There are none yet: the first ones here will be
-for Linux (AppImage), Windows and Android.
+Downloads are under [Releases](../../releases): the newest one is at the
+top.
 
-Each release will come with a signature, and the desktop app will check it
-before installing an update.
+- **Linux:** `Ferrite-<version>-x86_64.AppImage`. Make it executable
+  (`chmod +x`, or Properties → Allow executing) and open it. It updates
+  itself.
+- **Windows:** `Ferrite-<version>-windows-x64-setup.exe`. Windows may say
+  "Windows protected your PC" because the installer isn't signed: choose
+  **More info**, then **Run anyway**. A newer installer updates the
+  installed app in place; you stay signed in.
+- **Android:** `Ferrite-<version>-android-arm64.apk`.
+
+Each release carries `latest.json`, signed with Ferrite's release key, with
+the checksum of every download. The desktop app checks the signature and the
+checksum before it installs an update, and only ever moves to a newer
+version. `SHA256SUMS` lists the checksums for checking by hand.
+
+Server operators: `ferrite-deploy.tar.gz` (with its signature) holds each
+release's server deploy files; the server's update script fetches and checks
+it by itself.
 
 ## Guide and changelog
 
