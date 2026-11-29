@@ -99,7 +99,6 @@ full list is under Settings → Changelog.
   spark.
 - **Sparks on Home.**
 - A friendlier Welcome note.
-- Self-hosted servers can update themselves.
 
 ## 0.1.0 (2026-11-24)
 
