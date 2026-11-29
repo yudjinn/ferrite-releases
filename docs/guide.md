@@ -1,6 +1,6 @@
 # Ferrite guide
 
-How Ferrite works, for looking things up. This is the same text as the **Reference** note every new vault starts with, as of version 0.1.8.
+How Ferrite works, for looking things up. This is the same text as the **Reference** note every new vault starts with, as of version 0.1.9.
 
 ## Writing
 
@@ -41,7 +41,7 @@ Enter at the end of a list item starts the next one. Tab and Shift+Tab indent an
 - **Copying a picture from a note.** Copy a picture shown in one note (right-click, Copy Image) and paste it into another. In the same folder Ferrite links the same file; in another folder it copies the file next to that note. Either way an animated GIF stays a GIF. A picture copied from a web page is pasted as the still image your browser copies (Ferrite never downloads it from the site).
 - **Moving a note takes its pictures along.** Move a note to another folder and the pictures only it uses go with it. Pictures another note also uses are copied, so both notes keep theirs. Moving a whole folder moves everything in it. Links keep working.
 - **Looking at a picture.** Click it on the Attachments page (or in the sidebar's file list, once the paperclip above the list shows attachments) to see it large (click the picture for its actual size), with its size, the notes that use it, and Rename, Delete and Copy markdown. Renaming updates every note that uses it.
-- **The Attachments page** (in the sidebar) shows every picture in your notes, grouped by folder, with how much space they take and how many notes use each. Sort by name or size, or show only the unused ones. A note's actions menu (the wrench) shows "Attachments" when the note has pictures, to see just those.
+- **The Attachments page** (in the sidebar) shows every picture in your notes, grouped by folder, with how much space they take and how many notes use each. Sort by name or size, or show only the unused ones. A note's actions menu (⋯ beside its title) shows "Attachments" when the note has pictures, to see just those.
 - **Unused pictures stay until you delete them.** Ferrite never deletes a picture by itself, even when no note uses it any more. Find them with "Unused only" on the Attachments page, or "Review unused attachments" in Storage and usage.
 
 **PDFs.** You can add PDFs the same way as pictures: paste, drop, or use the `/` menu's Image item. Ferrite keeps the PDF with your pictures and adds a link to it in the note, shown as a small PDF chip. Click the chip to open the PDF's page. In the web app the PDF opens right there in your browser's viewer, with buttons to open it in a new tab or download it. On a computer or a phone, tap **Open in PDF viewer** to see it in your usual PDF app. A file that only pretends to be a PDF is refused.
@@ -80,7 +80,7 @@ Open Settings, then **Theme editor**. Pick **Light** or **Dark** at the top to c
 
 ## A look for a note
 
-Any note can have a look of its own: different colours, a picture behind the text, and a border. Open the note's actions menu (the wrench) and choose **Appearance…**. What you pick shows on the note straight away; **Apply** keeps it, **Cancel** puts it back. Only that note changes: the sidebar and the rest of the app keep your usual theme. Everyone who opens the note, on any device or in a shared folder, sees the same look.
+Any note can have a look of its own: different colours, a picture behind the text, and a border. Open the note's actions menu (⋯ beside its title) and choose **Appearance…**. What you pick shows on the note straight away; **Apply** keeps it, **Cancel** puts it back. Only that note changes: the sidebar and the rest of the app keep your usual theme. Everyone who opens the note, on any device or in a shared folder, sees the same look.
 
 - **Theme.** Pick one of the presets, one of your own themes, or a theme file from the vault. **Use my normal theme** takes it away again. A note's theme keeps its own light or dark colours, whatever the app is set to.
 - **Background picture.** **Choose a picture…** adds one next to the note (big pictures are offered a shrink first), or pick one that is already in the note's folder. The picture stays still while the text scrolls over it. The text sits on a panel in the theme's background colour; the slider sets how see-through it is (85% opaque to start with). On a wide screen the picture shows on both sides of the text.
@@ -140,9 +140,9 @@ A spark is a list that never closes: groceries, ideas for a project, things to p
 **Adding from anywhere.**
 
 - **Ctrl+Shift+P** then `a` adds to any spark without opening it.
-- Make one spark your **Inbox** with "Make this my Inbox" in its wrench menu. Then `a` goes straight to it.
+- Make one spark your **Inbox** with "Make this my Inbox" in its ⋯ menu. Then `a` goes straight to it.
 - In Live mode, type `/add` at the end of a line with text to send that line to your Inbox.
-- **Pin** a spark (or any note) to keep it at the top of the sidebar: "Pin to the sidebar" in its wrench menu, or `p` in the command menu.
+- **Pin** a spark (or any note) to keep it at the top of the sidebar: "Pin to the sidebar" in its ⋯ menu, or `p` in the command menu.
 - The Home page shows the three sparks that changed most recently, each with its own add box. **All sparks** there opens the Sparks page with the rest.
 
 ## Getting around
@@ -199,17 +199,19 @@ Ferrite works offline, and nothing leaves this device until you turn on sync.
 
 **Your vaults.** Close vault (⏏) shows the list of your vaults. Each one's **⋯** shows whether it's personal or shared and when it last changed, and offers **Rename…**, **Remove from this device…**, **Delete for everyone…** (if it's yours) or **Leave…** (if someone shared it with you). Removing a folder of notes from the list leaves the folder and its notes on your computer; a vault kept inside the browser or the phone app is deleted from this device, and Ferrite says first whether it's still in your sync account. When you're signed in, vaults in your account that aren't on this device are listed too.
 
+**Vault names.** A vault that syncs shows the name of the synced vault everywhere in Ferrite. Renaming it (its ⋯ on the vault list, if it's yours) renames it on all your devices and renames its folder too; on a computer you can untick "Also rename the folder". If a vault's folder has a different name from the vault, its ⋯ offers **Rename folder to** the vault's name. "Get my notes from another device" marks vaults that are already on this device, and under "In your sync account" vaults with the same name show when they were created.
+
 **Already have the notes in a folder?** On a computer, **Get my notes from another device → Use a folder that already has these notes** connects that folder to your synced vault. Notes that are the same are kept as they are, ones only in the folder are added to the vault, ones only in the vault are downloaded, and a note that differs is kept both ways. Nothing is deleted and nothing is doubled.
 
 **Your recovery phrase.** When you create an account you get a **recovery phrase**. Keep it somewhere safe: it's how you get back into your notes if you lose your devices, and nobody else can recover them for you.
 
-**Sharing.** Once you're signed in, click ⇪ next to a folder or note in the sidebar (or Share… in a note's wrench menu). Type the email address of the person's Ferrite account, or click their name if you've shared with them before, choose whether they can edit or only read, and press Share. They'll see it the next time they open Ferrite. A note shared on its own takes the pictures and files it shows or links to along, and those you add to it later; one you take out of the note stops being shared after a few minutes, but stays in your vault.
+**Sharing.** Once you're signed in, click ⇪ next to a folder or note in the sidebar (or Share… in a note's ⋯ menu). Type the email address of the person's Ferrite account, or click their name if you've shared with them before, choose whether they can edit or only read, and press Share. They'll see it the next time they open Ferrite. A note shared on its own takes the pictures and files it shows or links to along, and those you add to it later; one you take out of the note stops being shared after a few minutes, but stays in your vault.
 
 **When someone shares with you.** A note appears at the top of the page saying who shared what. Press **Accept**: it appears in your vault as a new folder with that name, and the sidebar opens on it. Its notes arrive once the other person's Ferrite has shared the keys (usually the next time they have it open). **More…** lets you put it somewhere else or keep it as a separate vault; **Decline** says no; **Later** hides the note for now.
 
 **Sharing a spark.** A spark in a shared folder, or a spark you share on its own, is a list several people can use at once, like a family grocery list. Everyone's ticks and new items show up on the others' devices within about a minute, even with the list open. If two of you change the list at about the same time, Ferrite combines both sets of changes, so nobody's ticks get lost. Only when the changes really can't go together (say, both of you renamed the list differently) do you get a second copy marked "conflict" next to it, as with notes. A spark shared with you read-only says so at the top.
 
-**Links to notes.** **Copy link** (in a note's wrench menu, its menu in the sidebar, or the command menu) copies a link to the note. Send it to someone who has the same shared folder: clicking it opens the note in their Ferrite, wherever the folder is in their vault. A link doesn't give anyone access; people without the note just get a message. In the desktop app, use Go → Open Link…, or paste the link into the quick switcher.
+**Links to notes.** **Copy link** (in a note's ⋯ menu, its menu in the sidebar, or the command menu) copies a link to the note. Send it to someone who has the same shared folder: clicking it opens the note in their Ferrite, wherever the folder is in their vault. A link doesn't give anyone access; people without the note just get a message. In the desktop app, use Go → Open Link…, or paste the link into the quick switcher.
 
 **If Ferrite asks you to sign in again**, your notes and any changes that haven't uploaded yet are still on the device. This happens when the device was removed under Devices on another device, when the account's password was changed, or after a month without syncing. A lost connection or a server update doesn't sign you out: Ferrite just tries again later.
 
@@ -219,7 +221,7 @@ Ferrite works offline, and nothing leaves this device until you turn on sync.
 
 **Who can read what.** Notes, pictures, file names, vault names and tags are encrypted on your device before they're sent. Only you and the people you share with can read them. The server stores them but can't read them; it does see things like how many files you have, their sizes and when they change.
 
-**History.** If you sync, your sync server keeps earlier versions of your notes for a while (at least 30 days, and always the last 10). Choose History… in a note's wrench menu to see them, newest first, with when and on which device each was saved. Pick one to read it, or Show changes to see what is different from the note now. Restore this version makes it the note's text again — the text it replaces stays in History, so nothing is lost. Pictures have History… too, on the picture's page. In something shared with you read-only you can look at old versions but not restore them. Old versions are opened on your device; the server can't read them.
+**History.** If you sync, your sync server keeps earlier versions of your notes for a while (at least 30 days, and always the last 10). Choose History… in a note's ⋯ menu to see them, newest first, with when and on which device each was saved. Pick one to read it, or Show changes to see what is different from the note now. Restore this version makes it the note's text again — the text it replaces stays in History, so nothing is lost. Pictures have History… too, on the picture's page. In something shared with you read-only you can look at old versions but not restore them. Old versions are opened on your device; the server can't read them.
 
 **Recently deleted.** While you sync, the sidebar has Recently deleted: notes and files deleted in the last while (about 90 days) that can still come back. Restore puts a file back where it was; if that name is taken, it gets a number. A note that was only renamed or moved says where it is now. Clearing version history on the storage page removes what History and Recently deleted can bring back.
 
@@ -239,6 +241,8 @@ New files another program puts in a synced vault wait for you: a note says how m
 Updating never signs you out, and your vaults, settings and themes stay as they are.
 
 **Settings → Updates** shows which version you have and has **Check now**. Turn off **Check for new versions automatically** to stop the daily check. New versions are downloaded from GitHub, which sees your computer's IP address when Ferrite checks; nothing about your account or your notes is sent.
+
+**Ferrite in your applications menu** (Linux AppImage). The first time you start the AppImage, Ferrite asks once whether to add itself to your applications menu, with its icon in the dock. You can add or remove it any time in Settings → Updates. The entry keeps working when Ferrite updates itself, and if you move the AppImage file, Ferrite fixes the entry the next time you start it. If you delete the entry yourself, Ferrite leaves it deleted.
 
 **In a browser,** when the server has a new version of Ferrite, a note says "A new version of Ferrite is ready" with **Reload**. Ferrite never reloads by itself, so you can finish what you're typing first.
 

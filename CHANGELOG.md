@@ -3,6 +3,24 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.9 (2026-11-30)
+
+- **A synced vault shows its own name** everywhere, instead of its
+  folder's. Renaming a vault renames its folder too (on a computer you can
+  untick that), and a folder whose name differs can be renamed to match.
+- **Add Ferrite to your applications menu** (Linux AppImage): Ferrite asks
+  once, or use Settings → Updates. The dock shows Ferrite's logo, and the
+  entry keeps working through updates.
+- **A note's actions are behind ⋯ now** instead of a wrench.
+- **Deleting a vault for everyone** also removes its copy on this device
+  straight away, and the confirmation says how many files it holds. Lists
+  update at once after a rename, delete or leave.
+- **No accidental second vaults** when you first sync: your existing vaults
+  are offered first, and a name you already have asks before making another.
+- **"Get my notes from another device"** marks vaults already on this
+  device, and vaults with the same name show when they were created.
+- The AppImage's own icon is sharp now.
+
 ## 0.1.8 (2026-11-29)
 
 - **Manage your vaults from the vault list.** Each vault's **⋯** shows
