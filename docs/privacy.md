@@ -4,7 +4,7 @@ Ferrite works offline. Nothing leaves your device until you turn on sync.
 
 ## With sync on
 
-Your notes, pictures, file names, folder names and tags are encrypted on your
+Your notes, pictures, file names, folder names, vault names and tags are encrypted on your
 device before they are sent. Only you, and the people you share with, hold the
 keys. The server stores the encrypted files and can't read them. Earlier
 versions kept for History are encrypted the same way.
@@ -14,9 +14,10 @@ The server does see:
 - your account's email address, and your display name if you set one;
 - how many files you have, how big they are and when they change;
 - who is a member of each shared vault, and whether they can edit or only read;
-- the names of your devices (such as "Chrome on Linux") and of your vaults
-  and shares. This is true of 0.1.6; hiding vault and share names from the
-  server is being worked on.
+- the names of your devices (such as "Chrome on Linux").
+
+Since 0.1.7 the names of your vaults and shared folders are encrypted too:
+the server can't read them (it sees only roughly how long they are).
 
 Apps from 0.1.7 on also tell the server which version of Ferrite they are
 (a number such as 0.1.7, not which device or system), so the server can say

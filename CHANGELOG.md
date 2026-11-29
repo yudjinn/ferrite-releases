@@ -3,6 +3,34 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.7 (2026-11-29)
+
+- **Updates on a computer.** Ferrite now looks for new versions. On Linux
+  (AppImage) it updates itself with one click; on Windows it links to the new
+  installer, which updates Ferrite where it is. You stay signed in.
+- **Vault names are private.** The names of your vaults and shared folders
+  are now encrypted like your notes: the sync server can't read them.
+- **Rename a vault or a share** (owners only); everyone in it sees the new
+  name.
+- **Sharing in one step**: one window to pick the person and what they can
+  do. Invitations show at the top of the page and **Accept** adds the share
+  as a folder in one click.
+- **Links to notes.** **Copy link** gives a link that opens the note in the
+  Ferrite of anyone who has the same shared folder.
+- **Shared lists keep everyone's ticks**: two people changing a spark at the
+  same time no longer makes a "conflict" copy.
+- **Sync no longer signs you out for no reason** after a dropped connection.
+- **Change a spark item's words** by holding it (phone), double-clicking it,
+  or **Edit text** in its ⋯ menu.
+- **Space picks in the `/` menu**, like Enter.
+- **Home shows your three latest sparks.**
+- **Your account in Settings.**
+- **Copy and Paste on Android**: holding text shows the phone's menu again.
+- In a browser, a note says when a new version is ready, with **Reload**.
+- A sync server can ask for a newer app; older apps then say so with a link
+  to the new version.
+- Apps older than 0.1.7 show vault names as "Vault" or "Shared vault".
+
 ## 0.1.6 (2026-11-25)
 
 - **A theme editor for everyone.** Six colours in plain words; click any part

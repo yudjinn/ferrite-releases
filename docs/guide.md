@@ -1,6 +1,6 @@
 # Ferrite guide
 
-How Ferrite works, for looking things up. This is the same text as the **Reference** note every new vault starts with, as of version 0.1.6.
+How Ferrite works, for looking things up. This is the same text as the **Reference** note every new vault starts with, as of version 0.1.7.
 
 ## Writing
 
@@ -13,9 +13,9 @@ How Ferrite works, for looking things up. This is the same text as the **Referen
 
 **Ctrl+E** switches between Live and the mode you used before.
 
-**The `/` menu.** In Live mode, type `/` at the start of an empty line for headings, lists, checkboxes, quotes, tables, pictures, dividers, links to other notes, code, diagrams and due dates. Keep typing to narrow it down, then press Enter or tap one. In any mode, **Ctrl+Shift+P** then `i` inserts the same things where the cursor is.
+**The `/` menu.** In Live mode, type `/` at the start of an empty line for headings, lists, checkboxes, quotes, tables, pictures, dividers, links to other notes, code, diagrams and due dates. Keep typing to narrow it down, then press Enter or Space, or tap one. A space typed right after the `/` stays a space, so you can still write "and / or". In any mode, **Ctrl+Shift+P** then `i` inserts the same things where the cursor is.
 
-**Tables of any size.** Table gives 3 columns and 2 rows under the header row. Type a size after it for another: `/table 4x3` makes 4 columns and 3 rows (`4×3` and `4 3` work too, up to 20 by 20). The menu shows the size as you type it.
+**Tables of any size.** Table gives 3 columns and 2 rows under the header row. Type a size after it for another: `/table 4x3` makes 4 columns and 3 rows (`4×3` and `4 3` work too, up to 20 by 20). The menu shows the size as you type it. Press Enter to add the table; Space adds it once both numbers are typed.
 
 **Done with a paragraph?** In Live mode, press Escape, or click outside the note (the sidebar, the note's title bar), and the paragraph you were editing shows formatted again. Type or click to carry on where you were. Escape and then Tab moves on to the next thing on the page.
 
@@ -123,7 +123,8 @@ A spark is a list that never closes: groceries, ideas for a project, things to p
 - **Add** an item in the box below the list and press Enter. End it with a date like `@fri` to give it one.
 - **Swipe** an item right to tick it, left to delete it. With a mouse, drag it sideways.
 - **Drag** an item by its handle to move it. With a keyboard, Alt+Up and Alt+Down.
-- **Hold** an item (on a phone) or use its ⋯ button for more: Move up or down, Move to section, Move to spark, Turn into note, Delete.
+- **Change an item's words**: hold it for a moment (on a phone), double-click it (with a mouse), or choose **Edit text** in its ⋯ menu. Press Enter to keep the change, or Escape to leave it as it was.
+- Use an item's ⋯ button for more: Edit text, Move up or down, Move to section, Move to spark, Turn into note, Delete.
 
 **Done.** A ticked item moves to **Done** at the bottom. Tick its box there to bring it back. **Clear done** (in the ⋯ menu above the list) deletes everything in Done, and you can undo it.
 
@@ -141,7 +142,7 @@ A spark is a list that never closes: groceries, ideas for a project, things to p
 - Make one spark your **Inbox** with "Make this my Inbox" in its wrench menu. Then `a` goes straight to it.
 - In Live mode, type `/add` at the end of a line with text to send that line to your Inbox.
 - **Pin** a spark (or any note) to keep it at the top of the sidebar: "Pin to the sidebar" in its wrench menu, or `p` in the command menu.
-- The Home page shows your Inbox, pinned sparks and the ones you used last, each with its own add box.
+- The Home page shows the three sparks that changed most recently, each with its own add box. **All sparks** there opens the Sparks page with the rest.
 
 ## Getting around
 
@@ -157,6 +158,8 @@ A spark is a list that never closes: groceries, ideas for a project, things to p
 | `p` | Pin this note to the sidebar |
 | `n` | New note |
 | `d` | Today's note |
+| `l` | Copy link to this note |
+| `o` | Open a Ferrite link… |
 | `.` | Settings |
 | `v` | Switch vault |
 | `k` | Keyboard shortcuts |
@@ -174,7 +177,7 @@ A spark is a list that never closes: groceries, ideas for a project, things to p
 
 On a Mac, use ⌘ instead of Ctrl. Settings → Keyboard shortcuts (or `k` in the command menu) lists every one.
 
-**On a phone**, the ☰ button at the top left opens the sidebar, with your notes and pages. The button at the top right opens the command menu: tap `f` to find a note, `?` to search, or `i` to insert something where you're typing. On Android, the Back button goes back through the notes and pages you opened.
+**On a phone**, the ☰ button at the top left opens the sidebar, with your notes and pages. The button at the top right opens the command menu: tap `f` to find a note, `?` to search, or `i` to insert something where you're typing. On Android, the Back button goes back through the notes and pages you opened. Press and hold text to select it; the phone's Cut, Copy, Paste and Select all bar appears. If your password manager doesn't suggest your Ferrite login in the Android app, add `dioxus.index.html` as a second website address on that login: that's the name the app's built-in page shows to password managers.
 
 **The sidebar.**
 
@@ -191,13 +194,25 @@ On a Mac, use ⌘ instead of Ctrl. Settings → Keyboard shortcuts (or `k` in th
 
 Ferrite works offline, and nothing leaves this device until you turn on sync.
 
-**Your account.** Open the sync button at the bottom of the sidebar (it says "Sync off" until you sign in) and create an account. To get your notes on another device, choose "Get my notes from another device" on its list of vaults (Close vault, ⏏, gets you there) and sign in with the same account.
+**Your account.** Open Settings (⚙) and look under **Account**, or use the sync button at the bottom of the sidebar (it says "Sync off" until you sign in), and create an account. Once you're signed in, Settings → Account shows who you are signed in as, on which server, whether sync is up to date, and buttons for your devices, your password and signing out. To get your notes on another device, choose "Get my notes from another device" on its list of vaults (Close vault, ⏏, gets you there) and sign in with the same account.
 
 **Your recovery phrase.** When you create an account you get a **recovery phrase**. Keep it somewhere safe: it's how you get back into your notes if you lose your devices, and nobody else can recover them for you.
 
-**Sharing.** Once you're signed in, choose "Share…" next to a folder or note in the sidebar (or in a note's wrench menu) and invite people by email. You choose whether each person can edit it or only read it. A note shared on its own takes the pictures and files it shows or links to along, and those you add to it later; one you take out of the note stops being shared after a few minutes, but stays in your vault.
+**Sharing.** Once you're signed in, click ⇪ next to a folder or note in the sidebar (or Share… in a note's wrench menu). Type the email address of the person's Ferrite account, or click their name if you've shared with them before, choose whether they can edit or only read, and press Share. They'll see it the next time they open Ferrite. A note shared on its own takes the pictures and files it shows or links to along, and those you add to it later; one you take out of the note stops being shared after a few minutes, but stays in your vault.
 
-**Who can read what.** Notes, pictures, file names and tags are encrypted on your device before they're sent. Only you and the people you share with can read them. The server stores them but can't read them; it does see things like how many files you have, their sizes and when they change.
+**When someone shares with you.** A note appears at the top of the page saying who shared what. Press **Accept**: it appears in your vault as a new folder with that name, and the sidebar opens on it. Its notes arrive once the other person's Ferrite has shared the keys (usually the next time they have it open). **More…** lets you put it somewhere else or keep it as a separate vault; **Decline** says no; **Later** hides the note for now.
+
+**Sharing a spark.** A spark in a shared folder, or a spark you share on its own, is a list several people can use at once, like a family grocery list. Everyone's ticks and new items show up on the others' devices within about a minute, even with the list open. If two of you change the list at about the same time, Ferrite combines both sets of changes, so nobody's ticks get lost. Only when the changes really can't go together (say, both of you renamed the list differently) do you get a second copy marked "conflict" next to it, as with notes. A spark shared with you read-only says so at the top.
+
+**Links to notes.** **Copy link** (in a note's wrench menu, its menu in the sidebar, or the command menu) copies a link to the note. Send it to someone who has the same shared folder: clicking it opens the note in their Ferrite, wherever the folder is in their vault. A link doesn't give anyone access; people without the note just get a message. In the desktop app, use Go → Open Link…, or paste the link into the quick switcher.
+
+**If Ferrite asks you to sign in again**, your notes and any changes that haven't uploaded yet are still on the device. This happens when the device was removed under Devices on another device, when the account's password was changed, or after a month without syncing. A lost connection or a server update doesn't sign you out: Ferrite just tries again later.
+
+**Vault names are private.** The names of your vaults and shared folders are encrypted like your notes: the sync server can't read them. Everyone in a shared vault or folder sees its name, and an invitation shows it before you accept. Older versions of Ferrite show every vault as "Vault" (or "Shared vault"); update to see the names.
+
+**Renaming a vault or a share.** Settings → Account → **Account and sync…** → This vault → **Rename…**, or **Rename…** in a share's **Sharing…** window. Only the owner can rename. Everyone in it sees the new name, including people who haven't accepted yet. A folder someone already added to their vault keeps its folder name.
+
+**Who can read what.** Notes, pictures, file names, vault names and tags are encrypted on your device before they're sent. Only you and the people you share with can read them. The server stores them but can't read them; it does see things like how many files you have, their sizes and when they change.
 
 **History.** If you sync, your sync server keeps earlier versions of your notes for a while (at least 30 days, and always the last 10). Choose History… in a note's wrench menu to see them, newest first, with when and on which device each was saved. Pick one to read it, or Show changes to see what is different from the note now. Restore this version makes it the note's text again — the text it replaces stays in History, so nothing is lost. Pictures have History… too, on the picture's page. In something shared with you read-only you can look at old versions but not restore them. Old versions are opened on your device; the server can't read them.
 
@@ -225,8 +240,6 @@ Updating never signs you out, and your vaults, settings and themes stay as they 
 **On Android,** install the new version when you get it.
 
 **"This version of Ferrite is too old for your sync server."** A sync server can ask for a newer app. Ferrite then says so, with a link to the new version. Your notes stay on your device and nothing is lost; syncing starts again once you've updated.
-
-All versions are on the [downloads page](https://github.com/yudjinn/ferrite-releases/releases).
 
 ## Under the hood
 
