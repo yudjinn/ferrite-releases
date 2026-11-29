@@ -3,6 +3,21 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.8 (2026-11-29)
+
+- **Manage your vaults from the vault list.** Each vault's **⋯** shows
+  whether it's personal or shared and when it last changed, and offers
+  Rename, Remove from this device, Delete for everyone or Leave. Vaults in
+  your sync account that aren't on this device are listed too.
+- **Use a folder you already have** (computer): connect a folder that
+  already holds a copy of a synced vault's notes, without duplicates.
+  Ferrite also offers to reconnect a folder that used to sync.
+- **Tags under a note.** **+ Tag** suggests the tags you already use or
+  creates a new one; **×** removes one, and Ctrl+Z takes it back.
+- **Double-click a spark item anywhere on its row** to change its words.
+- **Windows: Ferrite has its own icon** on the program, its shortcuts and
+  the installer.
+
 ## 0.1.7 (2026-11-29)
 
 - **Updates on a computer.** Ferrite now looks for new versions. On Linux

@@ -1,6 +1,6 @@
 # Ferrite guide
 
-How Ferrite works, for looking things up. This is the same text as the **Reference** note every new vault starts with, as of version 0.1.7.
+How Ferrite works, for looking things up. This is the same text as the **Reference** note every new vault starts with, as of version 0.1.8.
 
 ## Writing
 
@@ -99,6 +99,7 @@ The sidebar has a page for each.
 - **To-dos**: any checkbox in any note. The **Todos** page collects them, groups them by date and can filter them by status or tag. Ticking one there ticks it in its note.
 - **Sparks**: living lists, like groceries or things to pack. See *Sparks* below.
 - **Tags**: type `#` and a word anywhere in a note, like `#recipes`. Tap a tag to see every note that has it; the **Tags** page lists them all.
+- **Tags under a note.** Below a note (in the side panel on a wide screen), **+ Tag** adds a tag: type to pick one you already use (most used come first), or a new name to create it. Each tag in the note's `tags:` list has a **×** to remove it, and Ctrl+Z takes a change back. A tag written in the text itself is marked **in text**; click it to see where it is, and change it there.
 - **Topics**: a note that a group of notes belongs to. Add one on the **Topics** page, write what it's about, and link to it from other notes: the Topics page lists every note that links to it. Use a topic instead of a tag when the group deserves a page of its own.
 
 ## Dates
@@ -195,6 +196,10 @@ On a Mac, use ⌘ instead of Ctrl. Settings → Keyboard shortcuts (or `k` in th
 Ferrite works offline, and nothing leaves this device until you turn on sync.
 
 **Your account.** Open Settings (⚙) and look under **Account**, or use the sync button at the bottom of the sidebar (it says "Sync off" until you sign in), and create an account. Once you're signed in, Settings → Account shows who you are signed in as, on which server, whether sync is up to date, and buttons for your devices, your password and signing out. To get your notes on another device, choose "Get my notes from another device" on its list of vaults (Close vault, ⏏, gets you there) and sign in with the same account.
+
+**Your vaults.** Close vault (⏏) shows the list of your vaults. Each one's **⋯** shows whether it's personal or shared and when it last changed, and offers **Rename…**, **Remove from this device…**, **Delete for everyone…** (if it's yours) or **Leave…** (if someone shared it with you). Removing a folder of notes from the list leaves the folder and its notes on your computer; a vault kept inside the browser or the phone app is deleted from this device, and Ferrite says first whether it's still in your sync account. When you're signed in, vaults in your account that aren't on this device are listed too.
+
+**Already have the notes in a folder?** On a computer, **Get my notes from another device → Use a folder that already has these notes** connects that folder to your synced vault. Notes that are the same are kept as they are, ones only in the folder are added to the vault, ones only in the vault are downloaded, and a note that differs is kept both ways. Nothing is deleted and nothing is doubled.
 
 **Your recovery phrase.** When you create an account you get a **recovery phrase**. Keep it somewhere safe: it's how you get back into your notes if you lose your devices, and nobody else can recover them for you.
 
