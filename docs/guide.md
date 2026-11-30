@@ -1,6 +1,6 @@
 # Ferrite guide
 
-How Ferrite works, for looking things up. This is the same text as the **Reference** note every new vault starts with, as of version 0.1.9.
+How Ferrite works, for looking things up. This is the same text as the **Reference** note every new vault starts with, as of version 0.1.10.
 
 ## Writing
 
@@ -100,7 +100,8 @@ The sidebar has a page for each.
 - **Sparks**: living lists, like groceries or things to pack. See *Sparks* below.
 - **Tags**: type `#` and a word anywhere in a note, like `#recipes`. Tap a tag to see every note that has it; the **Tags** page lists them all.
 - **Tags under a note.** Below a note (in the side panel on a wide screen), **+ Tag** adds a tag: type to pick one you already use (most used come first), or a new name to create it. Each tag in the note's `tags:` list has a **×** to remove it, and Ctrl+Z takes a change back. A tag written in the text itself is marked **in text**; click it to see where it is, and change it there.
-- **Topics**: a note that a group of notes belongs to. Add one on the **Topics** page, write what it's about, and link to it from other notes: the Topics page lists every note that links to it. Use a topic instead of a tag when the group deserves a page of its own.
+- **Topics**: a note that a group of notes belongs to. Add one on the **Topics** page and write what it's about. A note belongs to a topic when it links to it, when you add the topic in the note's **Topics** row (below its tags: **+ Topic** suggests your topics as you type, or **Create topic** makes a new one; **×** takes the note out again), or when it is in a folder of the topic. A topic's page lists all of them. Use a topic instead of a tag when the group deserves a page of its own.
+- **A topic for a folder.** In a folder's menu, **Notes here belong to a topic…** picks or creates a topic: every note in that folder and its sub-folders belongs to it, notes added later too, without changing the notes. Their Topics row says **from the folder …**. Change or remove it from the same menu. A topic can be in another topic; its page then lists it under **Sub-topics**.
 
 ## Dates
 
@@ -164,6 +165,7 @@ A spark is a list that never closes: groceries, ideas for a project, things to p
 | `.` | Settings |
 | `v` | Switch vault |
 | `k` | Keyboard shortcuts |
+| `m` | Import from Notion… |
 
 **Shortcuts** that work anywhere:
 
@@ -183,11 +185,12 @@ On a Mac, use ⌘ instead of Ctrl. Settings → Keyboard shortcuts (or `k` in th
 **The sidebar.**
 
 - **New…** makes a note. Its dialog lets you pick **Note**, **Spark** or **Topic**. Type a name, with `/` for folders (`Work/Plan`); the line under the name shows where it will go.
-- **Where new notes go.** No kind of note has a folder of its own. Started from a folder (its **+**, or **New note here** in its menu), a new note goes in that folder. Otherwise it goes where you last put one of the same kind on this device (a new spark beside your last spark), or at the top of your notes the first time. The folder is already filled in, so you can see it and change it. The arrow beside **New…** also offers today's daily note and a new folder.
+- **Where new notes go.** No kind of note has a folder of its own. Started from a folder (its **+**, or **New note here** in its menu), a new note goes in that folder. Otherwise it goes where you last put one of the same kind on this device (a new spark beside your last spark), or at the top of your notes the first time. The folder is already filled in, so you can see it and change it. The arrow beside **New…** also offers today's daily note and **Folder**, which makes a folder on its own: it shows in the sidebar right away and stays there, empty, until you put something in it. Deleting a folder's last note keeps the folder. An empty folder is only on the device you made it on; it reaches your other devices with its first note.
 - The **+** beside Todos, Sparks and Topics makes one of those right away. A to-do from Todos' **+** goes at the end of today's daily note.
 - Opening a link to a note that doesn't exist yet asks what to make: a note, a spark or a topic, with the link's name, so the link finds it. It goes in the same folder as the note with the link.
 - Below the pages are all your folders and notes. Sparks show a list icon, topics a stack and daily notes a calendar. Pictures and other files that aren't notes are left out of the list until you turn on the paperclip button above it (**Show attachments**); they then show, greyed, in their folders. A folder with nothing but such files in it shows up with them. The paperclip is remembered for each vault on each device.
-- **Right-click** a note or folder (or press Shift+F10 on it) for its menu: open, new note here, duplicate, pin, share, rename or move, delete. Deleting a folder deletes everything in it, after telling you how much that is. On a phone, hold the row or tap ⋯.
+- **A folder's page.** Click a folder's name to see what's in it: its folders first, then its notes (and its other files while the paperclip is on), with when each note last changed. The path above the name takes you to the folders above it, up to the vault itself. **New note here**, **New spark here** and **New folder** sit at the top, and the folder's own ⋯ offers its topic, sharing, rename or move, and delete. Right-click a row (on a phone, tap ⋯) for the same menu as in the sidebar. The little arrow beside a folder in the sidebar only folds and unfolds it.
+- **Right-click** a note or folder (or press Shift+F10 on it) for its menu: open, new note here, duplicate, pin, share, rename or move, delete, and for a folder a topic for its notes. Deleting a folder deletes everything in it, after telling you how much that is. On a phone, hold the row or tap ⋯.
 
 **At the bottom of the sidebar** are the sync button, Settings (⚙) and Close vault (⏏), which takes you back to your list of vaults. On a computer there's a command menu button there too.
 
@@ -202,6 +205,8 @@ Ferrite works offline, and nothing leaves this device until you turn on sync.
 **Vault names.** A vault that syncs shows the name of the synced vault everywhere in Ferrite. Renaming it (its ⋯ on the vault list, if it's yours) renames it on all your devices and renames its folder too; on a computer you can untick "Also rename the folder". If a vault's folder has a different name from the vault, its ⋯ offers **Rename folder to** the vault's name. "Get my notes from another device" marks vaults that are already on this device, and under "In your sync account" vaults with the same name show when they were created.
 
 **Already have the notes in a folder?** On a computer, **Get my notes from another device → Use a folder that already has these notes** connects that folder to your synced vault. Notes that are the same are kept as they are, ones only in the folder are added to the vault, ones only in the vault are downloaded, and a note that differs is kept both ways. Nothing is deleted and nothing is doubled.
+
+**Bring notes from Notion.** In Notion, export as “Markdown & CSV”. Then **Settings → Bring in notes → Import from Notion…** (or `m` in the command menu) and choose the .zip (on a computer, an unzipped folder works too). Pages keep their titles and sub-pages, links become Ferrite links, pictures sit beside their notes, and each database becomes a folder of notes with an overview table. Nothing in your vault is replaced.
 
 **Your recovery phrase.** When you create an account you get a **recovery phrase**. Keep it somewhere safe: it's how you get back into your notes if you lose your devices, and nobody else can recover them for you.
 
@@ -262,6 +267,7 @@ For the curious. You never need any of this.
 ---
 type: spark
 tags: [recipes, family]
+topics: [Cooking]
 due: 2026-12-01
 pinned: true
 inbox: true
@@ -274,6 +280,8 @@ panel: 70
 
 - `type`: `spark` or `topic` (leave it out for an ordinary note)
 - `tags`: tags for the whole note, as well as any `#tags` in the text
+- `topics`: the topics the note belongs to, by name
+- `folders`: on a topic, the folders whose notes all belong to it (like `folders: [Grimoire/Tarot]`)
 - `due`: the date the whole note is due
 - `pinned`: shows the note at the top of the sidebar
 - `inbox`: makes this spark your Inbox

@@ -3,6 +3,24 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.10 (2026-11-30)
+
+- **Import from Notion.** Export from Notion as "Markdown & CSV", then
+  Settings → Bring in notes → Import from Notion…. Pages, sub-pages, links,
+  pictures and databases come along; nothing in your vault is replaced.
+- **Topics in one click.** A note's details have a Topics row under its
+  tags: pick or create a topic, × to take the note out.
+- **A topic for a whole folder.** In a folder's menu, "Notes here belong to
+  a topic…" puts every note in it (and its sub-folders) in that topic,
+  notes added later too. Topics can be inside other topics.
+- **Every folder has a page.** Click a folder's name to see what's in it,
+  with New note here, New spark here and New folder at the top. The arrow
+  beside a folder only folds and unfolds it.
+- **Folders on their own.** New… → Folder just makes the folder, without
+  asking for a note. It stays, empty, until you add something.
+- **In the browser, a folder that already syncs** is recognised as that
+  vault right away when you open it.
+
 ## 0.1.9 (2026-11-30)
 
 - **A synced vault shows its own name** everywhere, instead of its
