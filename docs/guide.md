@@ -1,6 +1,6 @@
 # Ferrite guide
 
-How Ferrite works, for looking things up. This is the same text as the **Reference** note every new vault starts with, as of version 0.1.10.
+How Ferrite works, for looking things up. This is the same text as the **Reference** note every new vault starts with, as of version 0.1.11.
 
 ## Writing
 
@@ -209,6 +209,8 @@ Ferrite works offline, and nothing leaves this device until you turn on sync.
 **Bring notes from Notion.** In Notion, export as “Markdown & CSV”. Then **Settings → Bring in notes → Import from Notion…** (or `m` in the command menu) and choose the .zip (on a computer, an unzipped folder works too). Pages keep their titles and sub-pages, links become Ferrite links, pictures sit beside their notes, and each database becomes a folder of notes with an overview table. Nothing in your vault is replaced.
 
 **Your recovery phrase.** When you create an account you get a **recovery phrase**. Keep it somewhere safe: it's how you get back into your notes if you lose your devices, and nobody else can recover them for you.
+
+**Deleting your account.** Settings → Account → Account and sync… → Delete account…. If you own a vault, shared folder or shared note that other people are members of, it's listed there first: offer it to one of its members (it's theirs once they accept; until then it says "Waiting for … to accept") or delete it for everyone. **Delete my account** works once none of them is yours. Notes on your devices stay. Without the app, the web app's address followed by `/delete-account` explains it all.
 
 **Sharing.** Once you're signed in, click ⇪ next to a folder or note in the sidebar (or Share… in a note's ⋯ menu). Type the email address of the person's Ferrite account, or click their name if you've shared with them before, choose whether they can edit or only read, and press Share. They'll see it the next time they open Ferrite. A note shared on its own takes the pictures and files it shows or links to along, and those you add to it later; one you take out of the note stops being shared after a few minutes, but stays in your vault.
 

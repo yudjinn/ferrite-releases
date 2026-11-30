@@ -42,3 +42,21 @@ else, including whoever runs the server, can recover them for you.
 In a browser, the app itself is delivered by the server you open it from, so
 you are trusting that server to send you the genuine app. The desktop and
 Android apps don't depend on the server in that way.
+
+## Deleting your account
+
+Settings → Account → Account and sync… → Delete account… deletes your
+account, every vault you own with its stored files and their history, and
+your devices and sign-ins. It happens at once and can't be undone. Notes on
+your own devices stay there. A vault you own that other people are in has to
+be handed to one of them, or deleted for everyone, first; the Delete account
+screen shows how. Copies in the server's backups are gone within 14 days.
+
+The web app explains the same steps without signing in: open it and add
+`/delete-account` to its address.
+
+## Contact
+
+Questions about your data, or a deletion request if you can no longer sign
+in: [ferrite@yudjinn.dev](mailto:ferrite@yudjinn.dev). Write from the email
+address of your account.

@@ -3,6 +3,21 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.11 (2026-11-30)
+
+- **Android: a new app, ready for Google Play.** This version installs as
+  a separate app next to your old one. Let your vaults finish syncing,
+  install it, sign in, then uninstall the old app. A vault that only lives
+  on the phone and was never synced would be lost with the old app: sync
+  it first.
+- **Deleting your account when you share vaults.** The Delete account
+  screen lists every vault, shared folder and shared note you own that
+  others are in. Offer each one to a member (it's theirs once they accept)
+  or delete it for everyone; Delete my account works once none are yours.
+- **A page that explains deleting your account**, at `/delete-account` on
+  the web app's address, for when the app isn't at hand. Questions about
+  your data: ferrite@yudjinn.dev.
+
 ## 0.1.10 (2026-11-30)
 
 - **Import from Notion.** Export from Notion as "Markdown & CSV", then
