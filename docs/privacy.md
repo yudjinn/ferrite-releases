@@ -1,4 +1,6 @@
-# Privacy
+# Ferrite privacy policy
+
+Ferrite is made by yudjinn. Contact: [ferrite@yudjinn.dev](mailto:ferrite@yudjinn.dev).
 
 Ferrite works offline. Nothing leaves your device until you turn on sync.
 
