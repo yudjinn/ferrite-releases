@@ -45,6 +45,25 @@ In a browser, the app itself is delivered by the server you open it from, so
 you are trusting that server to send you the genuine app. The desktop and
 Android apps don't depend on the server in that way.
 
+## Deleting some of your data
+
+You can delete part of what the server keeps without deleting your account.
+Each of these happens in the app, at once:
+
+- **A note, picture or folder:** delete it in the app. The server keeps its
+  earlier versions, encrypted, so Recently deleted can bring it back for
+  about 90 days. To remove those versions at once, use Free up space (below).
+- **Earlier versions of your files:** Settings → Account → Account and sync…
+  → Storage and usage → Free up space. It clears version history, including
+  that of deleted files, for good; your current files stay.
+- **A whole vault:** Settings → Account → Account and sync… → Sharing… →
+  Delete vault…. It deletes the vault from the server, with all its files and
+  their history; you choose whether your devices keep the notes.
+- **A device:** Settings → Account → Account and sync… → Manage devices, then
+  sign it out. Its name and id are deleted from your account.
+
+Copies in the server's backups are gone within 14 days.
+
 ## Deleting your account
 
 Settings → Account → Account and sync… → Delete account… deletes your
