@@ -3,6 +3,27 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.12 (2026-12-02)
+
+- **Peek at linked notes, and show notes as cards.** Rest the mouse on a
+  link (on a phone, press and hold it) to peek at the note.
+  `![[Note|card]]` shows it as a card with its picture; `![[Note]]` shows
+  it inside the note, framed. Type /card or /embed, or right-click a link
+  to switch.
+- **Columns.** Type /columns to put parts of a note side by side.
+- **Videos, music and maps in a note.** A YouTube, Vimeo, Spotify or
+  OpenStreetMap link on its own line becomes a player. Nothing loads until
+  you tap Load player.
+- **Sort a folder's page** by name, by last change, or in your own order
+  by dragging. Each folder keeps its order on all your devices.
+- **Crash reports you can see and send.** If Ferrite closes unexpectedly,
+  it says so next time, with a report you can read, copy or email. Nothing
+  is ever sent by itself, and reports never contain your notes or their
+  names.
+- **Android: your password manager now suggests your Ferrite login.**
+- Making a folder no longer opens it; the folders above a note's title
+  open their pages; "10" now sorts after "9".
+
 ## 0.1.11 (2026-11-30)
 
 - **Android: a new app, ready for Google Play.** This version installs as

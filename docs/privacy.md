@@ -33,6 +33,50 @@ computer's IP address and the app's version when it checks; nothing about
 your account or your notes is sent. Settings → Updates turns the check off.
 The Android app doesn't check by itself.
 
+## Embedded players
+
+A YouTube, Vimeo, Spotify or OpenStreetMap link on a line of its own shows
+as a player in your note. Nothing is loaded from that service until you tap
+**Load player** (or turn on Settings → Load embedded players automatically,
+on that device). Once a player loads, that service sees your IP address and
+what you play, under its own privacy policy. The app keeps no cookies for
+players, uses YouTube's no-cookie player and asks Vimeo not to track you.
+
+## Crash reports and diagnostic logs
+
+If the app closes unexpectedly, it saves a crash report on your device: in
+the app's private storage on Android, in Ferrite's data folder on a
+computer, in your browser's storage for the web app. It keeps the last five
+and shows each one to you once, the next time it starts. **Reports stay on
+your device until you choose to send one**: the app never sends them by
+itself, and no third-party crash-reporting service is used. If you choose
+"Email it", the report goes from your own email app to
+[ferrite@yudjinn.dev](mailto:ferrite@yudjinn.dev), and it is used only to
+find and fix the problem.
+
+A report contains:
+
+- what went wrong and where in the app's code;
+- the app version;
+- your device type and operating system version (for the web app, your
+  browser's user agent);
+- how long the app had been running;
+- a list of the last things the app did, such as "opened a note", "sync
+  finished: 2 up, 0 down" or "sync failed (code 503)".
+
+On Android it can also include Android's own technical record of the crash
+(the signal and the code locations involved). It does **not** contain the
+text of your notes, the names of notes, folders or vaults, tags, email
+addresses, passwords, recovery phrases or keys: names and quoted text are
+replaced by short random codes before anything is saved.
+
+"Copy diagnostic log" in Settings → About copies the same kind of
+information when there was no crash, for you to paste into an email if you
+like.
+
+If you installed the app from Google Play, Google may also collect crash
+information through Android vitals, under Google's own terms.
+
 ## Your recovery phrase
 
 When you create an account you get a recovery phrase. It is the only way back
