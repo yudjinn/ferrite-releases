@@ -3,6 +3,16 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.13 (2026-12-03)
+
+- **Choose how a note looks as a card.** In a note's Appearance… window,
+  the new Card section turns its name and text on or off and sets its
+  cover picture: pick one from the note's folder, choose a file, or paste
+  or drop one. A preview shows the result.
+- **Cards with just a picture and a name.** `![[Note|card no-text]]` leaves
+  out the text; `card no-title no-text` shows only the picture. Right-click
+  a card (on a phone, press and hold it) for Show name and Show text.
+
 ## 0.1.12 (2026-12-02)
 
 - **Peek at linked notes, and show notes as cards.** Rest the mouse on a
