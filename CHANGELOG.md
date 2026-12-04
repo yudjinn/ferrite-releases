@@ -3,6 +3,39 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.14 (2026-12-04)
+
+- **A fresher look.** The open note sits on a page of its own, in your
+  theme's colours (Settings → Appearance → General → Show notes on a sheet
+  turns it off). The sidebar has small headings, numbers beside its pages
+  and folders, and New folder / New note buttons; a button above the note
+  hides it. Your themes are unchanged.
+- **Around a note.** The panel beside it starts with the note's headings:
+  click one to jump there. Then come its tags, topics, links, backlinks
+  and, only when there are some, broken links. The word count and one
+  status, Saved and then Synced, show at the top right.
+- **One button for the view.** Live, Preview, Source and Split are now a
+  single button at the top right of a note: rest the mouse on it, or tap
+  it on a phone.
+- **Properties start folded.** A note's fields at its top show as one
+  line you can open.
+- **Settings is a page of its own,** with Appearance (General, Custom
+  themes, Theme editor), Notes, Account, Import and Updates down the left.
+  Nothing changes until you press Save.
+- **A tidier quick switcher (Ctrl+K),** with each note's folder under its
+  name and key hints at the bottom.
+- **The / menu in more places:** in the middle of a to-do, a list item or
+  a heading, and in a spark's add box. The new **Web link** writes
+  `[name](address)`; pasting an address over selected text makes it a
+  link.
+- **Lost your recovery phrase?** While a device is still signed in,
+  Settings → Account → Make a new emergency kit… gives you 24 new words
+  for the same account. With no device left, **I've lost my recovery
+  phrase** at sign-in lets you start over with the same email; notes on
+  your devices stay.
+- **Fixed: Ferrite on Android no longer closes** when you open it right
+  after the phone starts, or when Android rebuilds its window.
+
 ## 0.1.13 (2026-12-03)
 
 - **Choose how a note looks as a card.** In a note's Appearance… window,
