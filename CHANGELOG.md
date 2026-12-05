@@ -3,6 +3,31 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.15 (2026-12-05)
+
+- **Callouts and sections that fold.** `> [!tip] Title` makes a coloured
+  box with an icon, the same as Obsidian and GitHub; add `-` and it starts
+  folded. `<details>` sections fold too.
+- **Highlights and math.** `==like this==` highlights text, and formulas
+  written in LaTeX (`$x^2$`, or `$$ … $$` on their own) show as real math.
+  Amounts like "$5 and $10" stay as they are.
+- **Picture sizes.** `![[photo.png|300]]` shows a picture at most 300
+  pixels wide.
+- **Notes from Obsidian look right in more places:** `%%comments%%` are
+  hidden when you read, and links to a block (`[[Note#^id]]`) work.
+- **Import from Evernote.** Settings → Import → Import from Evernote…
+  takes the .enex files Evernote exports: notebooks become folders, with
+  formatting, checklists, tables, pictures, attachments, tags and dates.
+- **Drag notes into folders.** In the sidebar, drag a note or folder onto
+  a folder to move it; on a phone, press and hold it first.
+- **A slimmer sidebar.** The button above a note now folds the sidebar
+  down to a strip of icons instead of hiding it. The pages are in a new
+  order: Home, Sparks, Todos, Tags, Topics, Attachments. Close vault sits
+  beside the vault's name, and sync and Settings share one row.
+- **The Reference is built in.** Open it from Settings or the command
+  menu; it's always up to date and can't be changed by accident. The old
+  copy in your vault is removed if you never changed it.
+
 ## 0.1.14 (2026-12-04)
 
 - **A fresher look.** The open note sits on a page of its own, in your
