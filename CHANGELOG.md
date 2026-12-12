@@ -3,6 +3,34 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.16 (2026-12-12)
+
+- **Overdue to-dos on Home.** Home's Upcoming list now starts with what's
+  late, oldest first, with how late it is and the note it's in. Tick them
+  off right there; with more than five, **Show all** opens the full list.
+- **A home-screen widget for Android.** Add **Upcoming to-dos** from your
+  home screen's widgets: what's overdue, today, tomorrow and over the next
+  two weeks. Tap one to open its note. Resize it from two squares wide to
+  a whole screen; it follows your phone's light or dark mode.
+- **Drag things on a folder's page.** Drag a note or folder onto a folder
+  listed on the page, onto the path at the top to move it up, or between
+  the page and the sidebar. In a folder sorted by hand, reorder with the
+  dotted handle.
+- **A calmer sidebar.** Only the list of files scrolls now; the vault's
+  name, search, Pinned and the pages stay put. Tap **Categories** to fold
+  the pages into one line.
+- **Long folder paths fit.** Above a note, folders that don't fit become
+  "…" (tap it to pick any folder in the path), and the note's name stays
+  readable.
+- **Fixed:** on a phone, the bar above a long note (like a big shopping
+  list) shrank until it ran into the note's title.
+- **The `ferrite` command for Linux.** A separate download
+  (`ferrite-cli-0.1.16-linux-x86_64.tar.gz`) for working with a vault
+  from the terminal: to-dos, what's due, sparks, notes, search, tags and
+  links, with Tab completion in bash, zsh and fish. `ferrite lsp` adds
+  link and tag completion, jumping to links, backlinks and broken-link
+  warnings to Neovim, Helix and Emacs. See [the guide](docs/CLI.md).
+
 ## 0.1.15 (2026-12-05)
 
 - **Callouts and sections that fold.** `> [!tip] Title` makes a coloured

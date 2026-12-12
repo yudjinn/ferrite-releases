@@ -1,10 +1,10 @@
 # Ferrite guide
 
-How Ferrite works, for looking things up. This is the same text as the **Reference** note every new vault starts with, as of version 0.1.11.
+How Ferrite works, for looking things up. This is the same text as the **Reference** page built into the app (Settings → Reference), as of version 0.1.16.
 
 ## Writing
 
-**Modes.** The buttons above a note switch how you see it:
+**Modes.** The view button at the top right of a note shows the view you're in. Rest the mouse on it, click it, or press Enter on it (on a phone, tap it) and pick one:
 
 - **Live**: one page where formatting shows as you type. The paragraph you're in shows its plain text.
 - **Preview**: the finished note, for reading.
@@ -13,7 +13,52 @@ How Ferrite works, for looking things up. This is the same text as the **Referen
 
 **Ctrl+E** switches between Live and the mode you used before.
 
-**The `/` menu.** In Live mode, type `/` at the start of an empty line for headings, lists, checkboxes, quotes, tables, pictures, dividers, links to other notes, code, diagrams and due dates. Keep typing to narrow it down, then press Enter or Space, or tap one. A space typed right after the `/` stays a space, so you can still write "and / or". In any mode, **Ctrl+Shift+P** then `i` inserts the same things where the cursor is.
+**Around a note.**
+- **The panel beside it** (on a phone, the bar under the note; tap it to open) starts with **On this note**: the note's headings, indented by level. Click one to go straight to it, in any view (in Source the cursor goes to that line); the heading you're reading is highlighted as you scroll. Then come its **Tags**, **Topics**, **Links**, **Backlinks** and, when there are some, **Broken links**.
+- **Word count.** The number of words shows quietly at the top right of the page. It counts the note's text, not the fields at its top.
+- **Saved and synced.** At the top right of a note: **Saved** once it's saved on this device; with sync on, **Synced** once the change is uploaded (**Syncing…** while it goes). A sync problem shows there too; click it to see what to do.
+- **Properties.** A note's fields at its top (tags, a cover picture…) show as a folded **Properties** line in Live; click it to see and edit them. It starts folded each time you open a note.
+- **On a sheet.** The open note sits on a page with a little space around it, in your theme's colours. **Settings → Appearance → General → Show notes on a sheet** turns it off (this device only). A note with its own border or background picture keeps its own look instead.
+
+**The `/` menu.** In Live mode, type `/` at the start of a line or after a space for headings, lists, checkboxes, quotes, tables, pictures, dividers, links to other notes, web links, code, diagrams and due dates. It works in the middle of a to-do or list item, in a heading, and in a spark's add box or an item you're editing too. In the middle of text it lists Link to a note, Web link and Due date first, and puts things that need their own line (headings, tables, checkboxes) on a new line below. Keep typing to narrow it down, then press Enter or Space, or tap one (in the middle of text, Space just types a space). A `/` inside a word (and/or, 3/4, web addresses) stays text, and so does a space typed right after the `/`. In any mode, **Ctrl+Shift+P** then `i` inserts the same things where the cursor is.
+
+**Web links.** **Web link** in the `/` menu asks for a name and an address and writes `[name](address)`. Selected text becomes the name; only http(s) addresses work. Pasting a web address over selected text also makes it a link (Ctrl+Z gives the plain text back).
+
+**Callouts.** Start a quote with a kind in brackets to make a coloured box with an icon and a title:
+
+```
+> [!tip] Good to know
+> The text of the tip.
+```
+
+Leave out the title and it shows the kind's name. The kinds are note, abstract (or summary, tldr), info, todo, tip (or hint, important), success (or check, done), question (or help, faq), warning (or caution, attention), failure (or fail, missing), danger (or error), bug, example and quote (or cite); any other word shows as a note. A callout can hold lists, to-dos, links and other callouts. Type **/callout** to add one.
+
+**Sections that fold.** Put `-` after the kind (`> [!faq]- Why?`) and the callout starts folded; `+` starts it open. Click the title to open or fold it. For a plain folding section use **/collapsible section**, which writes:
+
+```
+<details>
+<summary>Details</summary>
+
+Text that can be folded away.
+
+</details>
+```
+
+Leave a blank line after the summary line and before `</details>`. Folding only changes what you see, never the note.
+
+**Highlights.** `==like this==` highlights text. **/highlight** puts the marks around the text you selected.
+
+**Math.** Write formulas in LaTeX: `$x^2 + y^2$` inside a line, and
+
+```
+$$
+\frac{a}{b} = c
+$$
+```
+
+for a formula on its own. **/math** and **/math block** add them. Amounts of money stay as they are: "$5 and $10" isn't a formula (no space just inside the `$`, and no digit straight after the closing one). A formula Ferrite can't read shows as written, in grey; rest the mouse on it to see why.
+
+**Comments and block links.** Text between `%%` marks (`%%a note to self%%`) is hidden when you read the note; Source still shows it. A block id at the end of a line (`^my-id`) is hidden too, and `[[Note#^my-id]]` opens the note at that line.
 
 **Tables of any size.** Table gives 3 columns and 2 rows under the header row. Type a size after it for another: `/table 4x3` makes 4 columns and 3 rows (`4×3` and `4 3` work too, up to 20 by 20). The menu shows the size as you type it. Press Enter to add the table; Space adds it once both numbers are typed.
 
@@ -35,7 +80,17 @@ How Ferrite works, for looking things up. This is the same text as the **Referen
 
 Enter at the end of a list item starts the next one. Tab and Shift+Tab indent and outdent it.
 
-**Links between notes.** Put a note's name in double brackets, like `[[Welcome]]`. In Live mode, typing `[[` suggests names. Pick one with Enter or Tab and the cursor waits right after the name: type `#` to pick one of that note's headings (the link then goes straight to that part of the note, like `[[Reference#Sparks]]`), `|` to show the link under other words, or press Tab to carry on after the link. `[[#` suggests the headings of the note you're in. A link to a note that doesn't exist yet offers to create it when you open it. Under each note, **Backlinks** lists the notes that link to it.
+**Links between notes.** Put a note's name in double brackets, like [[Welcome]]. In Live mode, typing `[[` suggests names. Pick one with Enter or Tab and the cursor waits right after the name: type `#` to pick one of that note's headings (the link then goes straight to that part of the note, like `[[Reference#Sparks]]`), `|` to show the link under other words, or press Tab to carry on after the link. `[[#` suggests the headings of the note you're in. A link to a note that doesn't exist yet offers to create it when you open it. In the panel beside each note, **Backlinks** lists the notes that link to it.
+
+**Peek, cards and notes inside notes.**
+- **Peek:** rest the mouse on a link to another note for a moment: a small preview shows the start of the note (or the part `[[Note#Part]]` points to), its picture and **Open**. On a phone, press and hold the link and choose **Peek**.
+- **A note inside a note:** `![[Note]]` on a line of its own shows that note here, framed, with its name on top (click the name to open it). `![[Note#Part]]` shows just that part.
+- **A card:** `![[Note|card]]` on a line of its own shows the note as a card with its picture, name and first lines; click it to open the note. `![[Note|card no-text]]` leaves out the text, `![[Note|card no-title]]` the name, and `![[Note|card no-title no-text]]` shows just the picture. Right-click a card (on a phone, press and hold it) for **Show name** and **Show text**. The picture is the note's `cover:` (see *Under the hood*), or else its first picture.
+- Type **/card** or **/embed** and pick a note to add one. Right-click a link, card or note inside a note (on a phone, press and hold it) and choose **Show as link**, **card** or **embedded** to switch; Ctrl+Z takes it back. A note that shows itself, or two notes that show each other, appear once and then as a link.
+
+**Columns.** Type **/columns** on an empty line to put two parts of a note side by side (**/columns 3** or **/columns 4** for more), then write in each column as usual. On a phone the columns sit one above the other. In the text, columns are three short lines: `::: columns` before them, `+++` between them and `:::` after them. Delete those lines and the parts go back to one after another.
+
+**Videos, music and maps.** A YouTube, Vimeo, Spotify or OpenStreetMap link on a line of its own shows as a player. Nothing loads until you tap **Load player**; only then does that service learn anything (your IP address and what you play). **Settings → Notes → Load embedded players automatically** loads them when you open the note (this device only). A Google Maps link with coordinates shows on an OpenStreetMap map; Spotify plays 30-second previews here. On Linux, YouTube links show as a card with **Open in YouTube**.
 
 **Pictures.** Paste a picture (Ctrl+V), drop it onto a note, or pick one with Image in the `/` menu. PNG, JPEG, GIF (animated ones move), WebP and SVG all work, up to 25 MB each. Ferrite saves the picture in the same folder as the note you add it to, under its own name. Adding the same picture again to a note in that folder reuses the file; adding it in another folder puts a copy there.
 - **Copying a picture from a note.** Copy a picture shown in one note (right-click, Copy Image) and paste it into another. In the same folder Ferrite links the same file; in another folder it copies the file next to that note. Either way an animated GIF stays a GIF. A picture copied from a web page is pasted as the still image your browser copies (Ferrite never downloads it from the site).
@@ -46,15 +101,17 @@ Enter at the end of a list item starts the next one. Tab and Shift+Tab indent an
 
 **PDFs.** You can add PDFs the same way as pictures: paste, drop, or use the `/` menu's Image item. Ferrite keeps the PDF with your pictures and adds a link to it in the note, shown as a small PDF chip. Click the chip to open the PDF's page. In the web app the PDF opens right there in your browser's viewer, with buttons to open it in a new tab or download it. On a computer or a phone, tap **Open in PDF viewer** to see it in your usual PDF app. A file that only pretends to be a PDF is refused.
 
-**Big pictures.** When you add a picture that is very large (longer than 2000 pixels, or bigger than 1 MB), Ferrite first asks whether to shrink it, and shows how big it is now and how big it would be. Shrinking is ticked by default. The picture keeps its format and is made 2000 pixels on its longer side, which also removes hidden details such as where a photo was taken. Small pictures, GIFs (so animations keep moving) and PDFs are never changed. Tick "Don't ask again" to keep your answer; you can change it later in Settings → Pictures.
+**Picture sizes.** Add a width after a `|`: `![[photo.png|300]]` shows the picture at most 300 pixels wide, `![[photo.png|300x200]]` at most 300 wide and 200 high, and `![A photo|300](photo.png)` works too. Pictures never get bigger than they are, or wider than the note.
+
+**Big pictures.** When you add a picture that is very large (longer than 2000 pixels, or bigger than 1 MB), Ferrite first asks whether to shrink it, and shows how big it is now and how big it would be. Shrinking is ticked by default. The picture keeps its format and is made 2000 pixels on its longer side, which also removes hidden details such as where a photo was taken. Small pictures, GIFs (so animations keep moving) and PDFs are never changed. Tick "Don't ask again" to keep your answer; you can change it later in Settings → Notes → Pictures.
 
 Notes save by themselves as you type.
 
-**Syncing while you type.** Ferrite saves your typing on this device within a second. It sends it to your other devices after about 10 seconds without typing, or every 30 seconds while you keep typing, so the server doesn't keep a version for every few words. Leaving the note, switching to another app, tab or window, closing the vault, or pressing Sync now sends it straight away. Quick changes such as ticking an item on a shared list, adding a note or renaming one go out at once too. While a change is waiting, the sync indicator says “Saved · syncing soon”.
+**Syncing while you type.** Ferrite saves your typing on this device within a second. It sends it to your other devices after about 10 seconds without typing, or every 30 seconds while you keep typing, so the server doesn't keep a version for every few words. Leaving the note, switching to another app, tab or window, closing the vault, or pressing Sync now sends it straight away. Quick changes such as ticking an item on a shared list, adding a note or renaming one go out at once too. While a change is waiting, the sync indicator says “Saved · syncing soon”, and the note's status says **Saved** until it's uploaded, then **Synced**.
 
 ## Making your own theme
 
-Open Settings, then **Theme editor**. Pick **Light** or **Dark** at the top to choose which of your two themes you are changing. The presets stay as they are: your first change makes a copy of your own.
+Open Settings, then **Appearance → Theme editor**. Pick **Light** or **Dark** at the top to choose which of your two themes you are changing. The presets stay as they are: your first change makes a copy of your own.
 
 **Six colours.** A theme starts as six colours: **Page** (the paper everything sits on), **Text**, **Accent** (buttons, tags, checkboxes), **Links**, **Headings**, and **Code & quotes**. Click one to change it. Ferrite works out everything else from them: the shades of the sidebar and panels, faded text, lines, the highlight behind selected text, the box around code, and the colours inside code, always keeping text easy to read.
 
@@ -72,7 +129,7 @@ Open Settings, then **Theme editor**. Pick **Light** or **Dark** at the top to c
 
 **Make your own.** *From a picture…* finds the main colours of a photo or painting you like and suggests a few light and dark themes, and *From a colour…* builds themes around one colour and a mood (Calm, Matching, Contrasting or Vivid); press **Shuffle** for other ideas, then **Create theme**.
 
-**Themes from elsewhere.** *Import a file…* (and Settings → Import a theme) also takes Base16 and Base24 colour schemes (the files in the tinted-theming gallery) and terminal themes, like the ones you can download from https://terminalcolors.com/ for Alacritty, Ghostty, Warp or iTerm2. Ferrite turns them into a full theme that stays easy to read.
+**Themes from elsewhere.** *Import a file…* (and Settings → Appearance → Custom themes → Import a theme) also takes Base16 and Base24 colour schemes (the files in the tinted-theming gallery) and terminal themes, like the ones you can download from https://terminalcolors.com/ for Alacritty, Ghostty, Warp or iTerm2. Ferrite turns them into a full theme that stays easy to read.
 
 **Feel.** Below the colours, the Feel section sets how notes read: pick fonts by how they look (Clean, Classic, Typewriter, Handwritten, Rounded or your own), and set the text size, line spacing, page width and how round the corners are. The feel is saved in the theme, so a note or a shared theme file that uses the theme looks the same. Your own Interface font (Settings → General) is always used instead of a theme's fonts, and a theme's text size makes your own text size bigger or smaller from there. Fonts are never downloaded: Ferrite uses fonts already on your device.
 
@@ -85,6 +142,7 @@ Any note can have a look of its own: different colours, a picture behind the tex
 - **Theme.** Pick one of the presets, one of your own themes, or a theme file from the vault. **Use my normal theme** takes it away again. A note's theme keeps its own light or dark colours, whatever the app is set to.
 - **Background picture.** **Choose a picture…** adds one next to the note (big pictures are offered a shrink first), or pick one that is already in the note's folder. The picture stays still while the text scrolls over it. The text sits on a panel in the theme's background colour; the slider sets how see-through it is (85% opaque to start with). On a wide screen the picture shows on both sides of the text.
 - **Border.** **Frame** draws a thin line around the note, **Card** makes it a rounded card with a soft shadow, and **Notebook** adds a margin line at the left, like a page of ruled paper.
+- **Card.** How the note looks when another note shows it as a card: turn **Show name** and **Show text** on or off, and pick its cover picture: **Choose a picture…**, paste or drop one onto the section, or pick one already in the note's folder. **Use the first picture** goes back to the note's first picture. The preview shows the card as it will look.
 
 **Theme files.** A theme can also live in the vault as a file ending in `.toml`, in the same format as the themes in Settings. A note looks for its theme first in its own folder, then in the folders above it, then among your own themes, then among the presets. So a theme file in a shared folder works for everyone the folder is shared with. Theme files always show in the sidebar, with a little palette, even when attachments are hidden. Open one to see a sample in its colours, **Save to account** to add it to your own themes, or **Edit** to change it. In a note's Appearance window, the link icon next to a vault theme shows its file.
 
@@ -111,14 +169,16 @@ The sidebar has a page for each.
 
 - The **Todos** page groups open to-dos into Overdue, Today, This week, Later and No date.
 - **Upcoming** on the Home page lists what's due today and in the next three days. Tick things off right there.
-- When something is late, a red "overdue" link beside Upcoming opens everything past its date.
+- Anything past its date is listed first on Home, under **Overdue**, oldest first, with how late it is ("2 days overdue") and the note it's in. Tick it there to mark it done. If more than five are late, **Show all** opens the full list.
 - A daily note shows what's due that day above its text.
 
 **A whole note can be due**, not just a line in it. See *Under the hood* for how.
 
+**Home-screen widget (Android).** Press and hold an empty spot on your home screen, tap **Widgets**, find Ferrite and drag **Upcoming to-dos** onto the screen. It lists what's overdue (in red) and what's due today, tomorrow and over the next two weeks in the vault you have open, with the note each one is in; notes with a due date are listed too. Tap a to-do to open its note, or the top of the widget to open the Todos page. The widget only shows your list: tick things off in the app. It updates whenever Ferrite is open and moves things along at midnight by itself; if you haven't opened Ferrite for a day or more, it says when it was last updated. Make it as small as two squares wide or as big as a whole screen. The list stays on your phone, in Ferrite's own storage.
+
 ## Sparks
 
-A spark is a list that never closes: groceries, ideas for a project, things to pack. Items come and go; the list stays. A new vault comes with one called Groceries to start from.
+A spark is a list that never closes: groceries, ideas for a project, things to pack. Items come and go; the list stays. [[Groceries]] is one to start from.
 
 **The list.** A spark opens as a list. **Edit** at the top shows its text; **List** goes back.
 
@@ -165,13 +225,15 @@ A spark is a list that never closes: groceries, ideas for a project, things to p
 | `.` | Settings |
 | `v` | Switch vault |
 | `k` | Keyboard shortcuts |
+| `r` | Reference |
 | `m` | Import from Notion… |
+| `e` | Import from Evernote… |
 
 **Shortcuts** that work anywhere:
 
 | Shortcut | What it does |
 | --- | --- |
-| Ctrl+K | Find a note, or search all your notes |
+| Ctrl+K | Find a note, or search all your notes (↑ and ↓ move, Enter opens, Esc closes) |
 | Ctrl+Shift+P | Open the command menu |
 | Ctrl+Shift+D | Open today's note |
 | Ctrl+E | Switch the editing mode |
@@ -180,19 +242,29 @@ A spark is a list that never closes: groceries, ideas for a project, things to p
 
 On a Mac, use ⌘ instead of Ctrl. Settings → Keyboard shortcuts (or `k` in the command menu) lists every one.
 
-**On a phone**, the ☰ button at the top left opens the sidebar, with your notes and pages. The button at the top right opens the command menu: tap `f` to find a note, `?` to search, or `i` to insert something where you're typing. On Android, the Back button goes back through the notes and pages you opened. Press and hold text to select it; the phone's Cut, Copy, Paste and Select all bar appears. If your password manager doesn't suggest your Ferrite login in the Android app, add `dioxus.index.html` as a second website address on that login: that's the name the app's built-in page shows to password managers.
+**On a phone**, the ☰ button at the top left opens the sidebar, with your notes and pages. The button at the top right opens the command menu: tap `f` to find a note, `?` to search, or `i` to insert something where you're typing. On Android, the Back button goes back through the notes and pages you opened. Press and hold text to select it; the phone's Cut, Copy, Paste and Select all bar appears.
 
 **The sidebar.**
 
 - **New…** makes a note. Its dialog lets you pick **Note**, **Spark** or **Topic**. Type a name, with `/` for folders (`Work/Plan`); the line under the name shows where it will go.
 - **Where new notes go.** No kind of note has a folder of its own. Started from a folder (its **+**, or **New note here** in its menu), a new note goes in that folder. Otherwise it goes where you last put one of the same kind on this device (a new spark beside your last spark), or at the top of your notes the first time. The folder is already filled in, so you can see it and change it. The arrow beside **New…** also offers today's daily note and **Folder**, which makes a folder on its own: it shows in the sidebar right away and stays there, empty, until you put something in it. Deleting a folder's last note keeps the folder. An empty folder is only on the device you made it on; it reaches your other devices with its first note.
-- The **+** beside Todos, Sparks and Topics makes one of those right away. A to-do from Todos' **+** goes at the end of today's daily note.
+- The pages are in this order: Home, Sparks, Todos, Tags, Topics, Attachments; Recently deleted (while you sync) comes after them.
+- The **+** beside Sparks, Todos and Topics makes one of those right away. A to-do from Todos' **+** goes at the end of today's daily note.
 - Opening a link to a note that doesn't exist yet asks what to make: a note, a spark or a topic, with the link's name, so the link finds it. It goes in the same folder as the note with the link.
-- Below the pages are all your folders and notes. Sparks show a list icon, topics a stack and daily notes a calendar. Pictures and other files that aren't notes are left out of the list until you turn on the paperclip button above it (**Show attachments**); they then show, greyed, in their folders. A folder with nothing but such files in it shows up with them. The paperclip is remembered for each vault on each device.
+- **Numbers** beside the pages show how many open to-dos, tags, sparks, topics and attachments you have, and beside each folder how many notes are directly in it.
+- **Fold the sidebar down to a strip of icons** with the button at the left of the bar above a note, to give your note more room. The strip has the Ferrite logo (click it to open the full sidebar again), **+** for a new note, Home, Sparks, Todos, Tags and Topics (rest the mouse on one to see its name and number), and the command menu at the bottom. Click the button again to open the full sidebar. Ferrite remembers it on this device. On a phone the ☰ button works as before.
+- Below the pages, under **Files**, are all your folders and notes. **New folder** and **New note** next to "Files" make one at the top of your vault. Sparks show a list icon, topics a stack and daily notes a calendar. Pictures and other files that aren't notes are left out of the list until you turn on the paperclip button next to "Files" (**Show attachments**); they then show, greyed, in their folders. A folder with nothing but such files in it shows up with them. The paperclip is remembered for each vault on each device.
+- **Moving by dragging.** Drag a note or a folder onto a folder in the sidebar to move it there: with a mouse, press it and drag; on a phone, press and hold it until it lifts, then drag. The folder under it is highlighted; rest on a closed folder and it opens. Drop on **Files**, or in the empty space under the list, to move it to the top of your vault. It's the same as **Rename or move…** (links to it are updated). Esc, or letting go anywhere else, changes nothing. A folder can't go inside itself, and nothing can go into a folder shared with you to read only.
 - **A folder's page.** Click a folder's name to see what's in it: its folders first, then its notes (and its other files while the paperclip is on), with when each note last changed. The path above the name takes you to the folders above it, up to the vault itself. **New note here**, **New spark here** and **New folder** sit at the top, and the folder's own ⋯ offers its topic, sharing, rename or move, and delete. Right-click a row (on a phone, tap ⋯) for the same menu as in the sidebar. The little arrow beside a folder in the sidebar only folds and unfolds it.
-- **Right-click** a note or folder (or press Shift+F10 on it) for its menu: open, new note here, duplicate, pin, share, rename or move, delete, and for a folder a topic for its notes. Deleting a folder deletes everything in it, after telling you how much that is. On a phone, hold the row or tap ⋯.
+- **Moving things on a folder's page.** Drag a note or a folder onto one of the folders listed to move it there (with a mouse, click and drag; on a phone, press and hold until it lifts, then drag). Drop it on a name in the path at the top of the page to move it up. With the sidebar open, you can also drop it on any folder in the sidebar, or drag a note from the sidebar onto the page. Links are updated and the pictures beside a note go along. Press Esc, or let go anywhere else, to change nothing.
+- **Sorting a folder's page.** **Sort** puts what's inside by name, by when each note last changed (newest or oldest first), or in your own order (**Manual**): drag a row by the dotted handle at its left to where you want it, or press Alt+Up and Alt+Down. Each folder keeps its own order, on all your devices, in a small `_options.md` file inside it that Ferrite doesn't list. Choosing **Name** again removes the file. The sidebar keeps name order.
+- **Right-click** a note or folder (or press Shift+F10 on it) for its menu: open, new note here, duplicate, pin, share, rename or move, delete, and for a folder a topic for its notes. Deleting a folder deletes everything in it, after telling you how much that is. On a phone, hold the row and let go (or tap ⋯).
 
-**At the bottom of the sidebar** are the sync button, Settings (⚙) and Close vault (⏏), which takes you back to your list of vaults. On a computer there's a command menu button there too.
+**Only the list of your files scrolls**; your vault's name, search, Pinned and the pages stay in place. Tap **Categories** to fold the pages into one line (Recently deleted folds with them) and tap it again to bring them back; each device remembers. If you pin many notes, the Pinned list shows a few and scrolls.
+
+**The path above a note.** The bar shows the folders a note is in, each followed by "›"; tap a folder to open it. When there isn't room for all of them, some are replaced by "…": tap it to see every folder in the path and open one.
+
+**At the top of the sidebar**, at the right of the vault's name, Close vault (⏏) takes you back to your list of vaults. **At the bottom** are the sync button and Settings (⚙); on a computer there's a command menu button there too.
 
 ## Sync and sharing
 
@@ -206,9 +278,15 @@ Ferrite works offline, and nothing leaves this device until you turn on sync.
 
 **Already have the notes in a folder?** On a computer, **Get my notes from another device → Use a folder that already has these notes** connects that folder to your synced vault. Notes that are the same are kept as they are, ones only in the folder are added to the vault, ones only in the vault are downloaded, and a note that differs is kept both ways. Nothing is deleted and nothing is doubled.
 
-**Bring notes from Notion.** In Notion, export as “Markdown & CSV”. Then **Settings → Bring in notes → Import from Notion…** (or `m` in the command menu) and choose the .zip (on a computer, an unzipped folder works too). Pages keep their titles and sub-pages, links become Ferrite links, pictures sit beside their notes, and each database becomes a folder of notes with an overview table. Nothing in your vault is replaced.
+**Bring notes from Notion.** In Notion, export as “Markdown & CSV”. Then **Settings → Import → Import from Notion…** (or `m` in the command menu) and choose the .zip (on a computer, an unzipped folder works too). Pages keep their titles and sub-pages, links become Ferrite links, pictures sit beside their notes, and each database becomes a folder of notes with an overview table. Nothing in your vault is replaced.
+
+**Bring notes from Evernote.** In Evernote, select the notes you want (or a whole notebook), choose **File → Export Notes…** and keep the ENEX format. Then choose **Settings → Import → Import from Evernote…** (or **Ctrl+Shift+P** then `e`) and pick the .enex files (several at once; on a computer also a folder of them). Each file becomes a folder inside **Evernote** (or a folder you choose); pictures and attachments go beside the notes, and tags, dates and a clip's web address go at the top of each note. A link to another note works when its text is that note's title. Nothing in your vault is replaced, and the **Evernote import report** note lists anything that didn't come across.
 
 **Your recovery phrase.** When you create an account you get a **recovery phrase**. Keep it somewhere safe: it's how you get back into your notes if you lose your devices, and nobody else can recover them for you.
+
+**A new emergency kit.** Lost the paper with your recovery phrase? On a device that is still signed in, open Settings → Account → **Make a new emergency kit…**. Type your password and you get 24 new words that unlock the same account; print them or download them. Type them wherever Ferrite asks for your recovery phrase. Your old phrase keeps working too, so if you think someone else has it, a new kit doesn't help: start over instead.
+
+**Lost your recovery phrase and every device?** Nobody can recover what's on the server, not even the people who run it. Sign in and choose **I've lost my recovery phrase**. After your password, everything Ferrite keeps on the server for you is deleted for good, and you start again with the same email and password and a new recovery phrase. Notes on your devices stay: a folder that synced with your old account offers **Unlink and sync as a new vault**. While you own vaults shared with other people, their members first need to copy what they want and leave.
 
 **Deleting your account.** Settings → Account → Account and sync… → Delete account…. If you own a vault, shared folder or shared note that other people are members of, it's listed there first: offer it to one of its members (it's theirs once they accept; until then it says "Waiting for … to accept") or delete it for everyone. **Delete my account** works once none of them is yours. Notes on your devices stay. Without the app, the web app's address followed by `/delete-account` explains it all.
 
@@ -236,7 +314,7 @@ Ferrite works offline, and nothing leaves this device until you turn on sync.
 
 New files another program puts in a synced vault wait for you: a note says how many appeared, and Review lets you pick which to add. The ones you leave out stay on this device only, shown greyed as "not in vault"; right-click one and choose Add to vault to sync it later. Temporary files of other programs are ignored. If a note, picture or other file your notes link to is renamed or moved outside Ferrite, Ferrite tells you which links now point to nothing and offers to point them to the renamed file, restore the old one (if you sync), or leave them. When a whole folder was moved, one button fixes all its links.
 
-**What's new** in each update is under Settings → Changelog, and in [CHANGELOG.md](../CHANGELOG.md).
+**What's new** in each update is under Settings → Changelog (at the bottom left).
 
 ## Updates
 
@@ -257,6 +335,26 @@ Updating never signs you out, and your vaults, settings and themes stay as they 
 
 **"This version of Ferrite is too old for your sync server."** A sync server can ask for a newer app. Ferrite then says so, with a link to the new version. Your notes stay on your device and nothing is lost; syncing starts again once you've updated.
 
+## Reporting a problem
+
+If Ferrite closes unexpectedly, it saves a short report on this device, and the next time it starts it says **"Ferrite closed unexpectedly last time."** **Show report** lets you read exactly what it says, **Copy** copies it, **Email it to ferrite@yudjinn.dev** opens your own email app with the report in it, and **Dismiss** puts it away. Each report is shown once, and nothing is ever sent by itself.
+
+A report says what went wrong, where in Ferrite's code, the version, what kind of device, and the last things the app did (such as "opened a note" or "sync failed"). It never has your notes' text, the names of your notes, folders or vaults, tags, email addresses or keys: names are replaced by short codes like `<file#3fa2c1>`.
+
+For problems that aren't crashes (sync seemed stuck, something looks wrong), open **Settings → About & notices** (at the bottom left) **→ Copy diagnostic log** and paste it into an email to ferrite@yudjinn.dev with a few words about what happened.
+
+## In a terminal or a code editor
+
+**The `ferrite` command (Linux).** If you like working in a terminal, the `ferrite` command (a separate download) shows and changes the notes in a vault folder on your computer; the app picks up its changes and syncs them as usual.
+
+- `ferrite todo` lists your open to-dos, and `ferrite due` shows what's due, like Home.
+- `ferrite todo add call the bank @fri` adds a to-do (to your Inbox spark, or today's daily note), and `ferrite todo done bank` ticks it off.
+- `ferrite spark add Groceries oat milk` adds an item, and `ferrite spark done Groceries oat` ticks it.
+- `ferrite note new Plan`, `ferrite note open Plan`, `ferrite note mv Plan "Big plan"` (links are updated), and `ferrite daily` for today's daily note.
+- Tab completes note, spark and tag names in bash, zsh and fish. Add `--json` for scripts.
+
+**Neovim, Helix and Emacs.** `ferrite lsp` gives your editor link, heading, tag and date completion, going to a link, backlinks, warnings about broken links, ticking off to-dos and renaming notes. The `ferrite` guide shows how to set it up in each editor.
+
 ## Under the hood
 
 For the curious. You never need any of this.
@@ -275,6 +373,8 @@ pinned: true
 inbox: true
 theme: dusk
 background: beach.jpg
+cover: beach.jpg
+card: no-text
 border: card
 panel: 70
 ---
@@ -289,6 +389,8 @@ panel: 70
 - `inbox`: makes this spark your Inbox
 - `theme`: the note's own theme, by name (a `<name>.toml` theme file in the note's folder or a folder above it, one of your themes, or a preset such as `paper` or `dusk`)
 - `background`: a picture in the vault, written like a picture link (next to the note: just its name). Web addresses are ignored
+- `cover`: the picture a card of this note shows, written like a picture link. Without it, a card uses the note's first picture
+- `card`: how cards of this note show: `no-title`, `no-text`, or both (`card: no-title no-text`). Words on a card itself win, like `![[Note|card text]]`
 - `border`: `frame`, `card` or `notebook`
 - `panel`: how opaque the text's panel is over the background picture, from 50 to 100 (85 if left out)
 
