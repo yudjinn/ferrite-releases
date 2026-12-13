@@ -6,9 +6,10 @@ Neovim, Helix and Emacs, and has a language server for them (`ferrite lsp`,
 see below).
 
 It works on a vault folder on your computer — the same folder the Ferrite
-app opens. It never goes online. When the desktop app is open it notices
-the changes and shows them (and syncs them, if the vault syncs), just like
-changes you make in the app.
+app opens. When the desktop app is open it notices the changes and shows
+them (and syncs them, if the vault syncs), just like changes you make in
+the app. Only `ferrite sync` goes online (see [Syncing](#syncing)); every
+other command, and the language server, works on the folder alone.
 
 ## Getting it
 
@@ -90,6 +91,72 @@ Every listing takes `--json`, for scripts and editor plugins. Each todo has
 `text`, `title` (without the date), `done`, `due` (`YYYY-MM-DD`) and `tags`.
 
 Colours are only used in a terminal, and never when `NO_COLOR` is set.
+
+## Syncing
+
+```sh
+ferrite sync             # syncs the vault (and the shared folders in it), then stops
+ferrite sync --watch     # keeps syncing until you press Ctrl-C
+ferrite sync --quiet     # prints nothing unless something goes wrong
+ferrite sync --json      # what happened, for scripts
+```
+
+`ferrite sync` syncs a vault with your sync account without opening the
+app — handy on a computer where you mostly work in a terminal, or from a
+script.
+
+**It uses the desktop app's sign-in on this computer.** There's no
+signing in in the terminal, and it never asks for your password or
+recovery phrase. So first, in the Ferrite app on the same computer: sign
+in (Settings → Account), and turn on sync for the vault. That's all: from
+then on `ferrite sync` syncs that vault folder. If the app isn't signed in,
+or the vault doesn't sync with the account the app is signed in to,
+`ferrite sync` says so and changes nothing. (Without the desktop app on the
+computer, `ferrite sync` can't sync.)
+
+Your sign-in stays where the app keeps it: in your system's keychain, or —
+if your system has no keychain and you agreed to it in the app — in the
+app's file. `ferrite sync` reads it from there, so run it in the same
+desktop session as the app (a terminal opened over SSH may not reach your
+keychain; `ferrite sync` tells you if so).
+
+**Next to the app.** While the app has the vault open, the app syncs it,
+and `ferrite sync` steps aside and says the vault is busy. `ferrite sync
+--watch` tries again every minute and takes over once the app is closed;
+if you open the app while it runs, the app takes over at the next sync.
+You never get two syncs of one vault at once.
+
+**What it shows.** What was sent, what came in, files changed in two places
+(your version is kept as a copy next to the other, as in the app), and
+anything skipped. Files another program put into the vault wait for you to
+review them in the app, as usual; notes made with `ferrite` itself sync
+right away. `--watch` sends your changes about 10 seconds after you stop
+changing things (at most every 30 seconds while you keep going), fetches
+other devices' changes every minute, and prints a line when something
+moved.
+
+**Exit codes**, for scripts:
+
+| code | meaning |
+|---|---|
+| 0 | synced (or nothing to do) |
+| 3 | not signed in, signed out, or the vault isn't set to sync with your account: fix it in the app |
+| 4 | busy: the app (or another `ferrite sync`) is syncing this vault right now |
+| 5 | offline, or a problem on your sync account's side: try again later |
+| 1 | anything else (no vault found, …) |
+| 2 | a mistake on the command line |
+
+With `--json`, `ferrite sync` prints one object (with `--watch`, one per
+line after each sync): `status` (`synced`, `busy`, `offline`,
+`not-signed-in`, `signed-out`, `not-set-up`, `other-account`), `vault`,
+`at`, `synced` (how many of the vault and its shared folders), the files
+in `sent`, `sent_deletions`, `received`, `received_deletions` and
+`conflict_copies`, `busy` (what was skipped), `waiting_for_review`,
+`paused`, `problems` and a `message` when something went wrong. It never
+contains your sign-in or keys.
+
+`ferrite lsp` never syncs by itself; run `ferrite sync --watch` beside your
+editor if you want your notes to sync while you write.
 
 ## Neovim
 

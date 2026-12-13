@@ -1,6 +1,6 @@
 # Ferrite guide
 
-How Ferrite works, for looking things up. This is the same text as the **Reference** page built into the app (Settings → Reference), as of version 0.1.16.
+How Ferrite works, for looking things up. This is the same text as the **Reference** page built into the app (Settings → Reference), as of version 0.1.17.
 
 ## Writing
 
@@ -90,6 +90,21 @@ Enter at the end of a list item starts the next one. Tab and Shift+Tab indent an
 
 **Columns.** Type **/columns** on an empty line to put two parts of a note side by side (**/columns 3** or **/columns 4** for more), then write in each column as usual. On a phone the columns sit one above the other. In the text, columns are three short lines: `::: columns` before them, `+++` between them and `:::` after them. Delete those lines and the parts go back to one after another.
 
+**Live lists.** Type **/live list** (or pick **Live list** in the command menu) to add a list that gathers notes and to-dos for you. It is a few lines you can also type yourself:
+
+````
+```list
+tag: work
+show: todos
+```
+````
+
+- `tag: work` lists the notes tagged `#work`, and tags under it like `#work/client`. `topic: Garden` lists the notes of that topic, as its page shows them. `folder: Projects` lists the notes in that folder and the folders inside it. With several of these lines, a note has to match them all.
+- `show: notes` lists just the notes. `show: todos` lists their open to-dos, soonest due first, each with the note it's in. `show: all` (the default) lists each note with its open to-dos under it. In a spark, only the dated items are listed.
+- Tick a to-do in the list and it's ticked in its own note. Click a note's name to open it. The note holding the list is never in it.
+- The list is made fresh each time you open the note and keeps up while it's open. Only the lines you typed are saved in the note, so it syncs like any text and other Markdown apps show those lines as they are.
+- To change it in Live mode, click the list's title bar to see its lines. In Source mode it's just the lines. Long lists stop at 50 notes or 100 to-dos, then say how many more there are.
+
 **Videos, music and maps.** A YouTube, Vimeo, Spotify or OpenStreetMap link on a line of its own shows as a player. Nothing loads until you tap **Load player**; only then does that service learn anything (your IP address and what you play). **Settings → Notes → Load embedded players automatically** loads them when you open the note (this device only). A Google Maps link with coordinates shows on an OpenStreetMap map; Spotify plays 30-second previews here. On Linux, YouTube links show as a card with **Open in YouTube**.
 
 **Pictures.** Paste a picture (Ctrl+V), drop it onto a note, or pick one with Image in the `/` menu. PNG, JPEG, GIF (animated ones move), WebP and SVG all work, up to 25 MB each. Ferrite saves the picture in the same folder as the note you add it to, under its own name. Adding the same picture again to a note in that folder reuses the file; adding it in another folder puts a copy there.
@@ -168,13 +183,26 @@ The sidebar has a page for each.
 **Where dates show up.**
 
 - The **Todos** page groups open to-dos into Overdue, Today, This week, Later and No date.
+- The **Todos** page has a **List / Calendar** switch at the top. **Calendar** shows a month at a time with how many things are due each day; a red number means a day in the past with something still open. Tap a day to see its to-dos below (beside the calendar on a wide screen) and tick them off, or tap a note's name to open it. The arrows change the month and **Today** comes back. Each device remembers which view you chose. To-dos without a date are only in the list.
 - **Upcoming** on the Home page lists what's due today and in the next three days. Tick things off right there.
 - Anything past its date is listed first on Home, under **Overdue**, oldest first, with how late it is ("2 days overdue") and the note it's in. Tick it there to mark it done. If more than five are late, **Show all** opens the full list.
 - A daily note shows what's due that day above its text.
 
 **A whole note can be due**, not just a line in it. See *Under the hood* for how.
 
-**Home-screen widget (Android).** Press and hold an empty spot on your home screen, tap **Widgets**, find Ferrite and drag **Upcoming to-dos** onto the screen. It lists what's overdue (in red) and what's due today, tomorrow and over the next two weeks in the vault you have open, with the note each one is in; notes with a due date are listed too. Tap a to-do to open its note, or the top of the widget to open the Todos page. The widget only shows your list: tick things off in the app. It updates whenever Ferrite is open and moves things along at midnight by itself; if you haven't opened Ferrite for a day or more, it says when it was last updated. Make it as small as two squares wide or as big as a whole screen. The list stays on your phone, in Ferrite's own storage.
+**Home-screen widgets (Android).** Press and hold an empty spot on your home screen, tap **Widgets**, find Ferrite and drag a widget onto the screen. There are two.
+
+*Upcoming to-dos* lists what's overdue (in red) and what's due today, tomorrow and over the next two weeks in the vault you have open, with the note each one is in; notes with a due date are listed too. Tap the circle next to a to-do to mark it done: it's ticked in its note and synced within seconds, even when Ferrite is closed. Without a connection it's saved on your phone and sent later. Tap **+** to add a to-do to today's note, with or without a due date. Tap a to-do's text to open its note, or the top of the widget to open the Todos page.
+
+*Ferrite list* shows one spark, like a shopping list. Pick the spark when you add the widget; to change it later, press and hold the widget and choose **Settings** (Android 12 and later). Ticked items move to **Done**; tap one there to put it back. **+** adds an item, and the title opens the spark.
+
+Things shared with you read-only show a dot instead of a circle and can't be ticked. Both widgets update whenever Ferrite is open or syncs in the background, and move things along at midnight by themselves; if you haven't opened Ferrite for a day or more, *Upcoming to-dos* says when it was last updated. Make either as small as two squares wide or as big as a whole screen. The lists stay on your phone, in Ferrite's own storage.
+
+**Reminders (Android and computers).** Get one notification each morning about what's due. Turn it on in **Settings → Reminders**, or tap **Turn on** when Home or Todos asks "Get a reminder each morning for what's due?" (**Not now** puts that question away). The notification says how many to-dos are due today and how many are overdue, and lists the first few with the note each one is in. Tap it to open your Todos page. On a day with nothing due today and nothing overdue, nothing comes. It comes at 9:00 unless you pick another hour and minutes in Settings → Reminders, and the switch there turns it off. Each phone or computer has its own setting.
+
+- **On Android** it comes even when Ferrite is closed, and after the phone restarts. It may arrive a few minutes after the time you set. Ferrite asks for permission to show notifications only when you turn reminders on. If you said no, allow notifications for Ferrite in your phone's settings (**Open phone settings**), then turn reminders on again.
+- **On a computer** it comes while Ferrite is open: at the time you set, or when you start Ferrite later that day. Click it to bring Ferrite up on your Todos page.
+- Reminders aren't available in the browser.
 
 ## Sparks
 
@@ -266,6 +294,16 @@ On a Mac, use ⌘ instead of Ctrl. Settings → Keyboard shortcuts (or `k` in th
 
 **At the top of the sidebar**, at the right of the vault's name, Close vault (⏏) takes you back to your list of vaults. **At the bottom** are the sync button and Settings (⚙); on a computer there's a command menu button there too.
 
+**Sharing to Ferrite (Android).** In any app's **Share** menu, pick **Ferrite** to save a link, some text or a picture. A sheet shows what will be added (you can change the text first) and where it goes:
+
+- **Add to today's note**: added at the end of today's daily note.
+- **Add to a spark**: tap **Change** to choose the spark. Several lines become one item each, or choose **All as one item**.
+- **New note**: made in your usual folder for new notes, named after what you shared (you can change the name).
+
+A link shared with its page's title is saved as a link with that title. A picture is saved beside the note, like a pasted picture (large ones can be shrunk first), with what you type shown under it. Pictures can't go into a spark. Ferrite remembers your last choice (and your last spark) and offers it first. After saving, **Open** shows where it went and **Done** takes you back to the app you were in.
+
+Nothing you share is lost: if no vault is open, it waits until you open one. If you close the sheet, a note at the top of the page brings it back, even after Ferrite has been closed. Only **Discard** throws it away. Notes and sparks shared with you read-only aren't offered.
+
 ## Sync and sharing
 
 Ferrite works offline, and nothing leaves this device until you turn on sync.
@@ -352,6 +390,8 @@ For problems that aren't crashes (sync seemed stuck, something looks wrong), ope
 - `ferrite spark add Groceries oat milk` adds an item, and `ferrite spark done Groceries oat` ticks it.
 - `ferrite note new Plan`, `ferrite note open Plan`, `ferrite note mv Plan "Big plan"` (links are updated), and `ferrite daily` for today's daily note.
 - Tab completes note, spark and tag names in bash, zsh and fish. Add `--json` for scripts.
+
+**Sync from the terminal.** `ferrite sync` syncs the vault (and the shared folders in it) with your sync account, then stops; `ferrite sync --watch` keeps syncing until you press Ctrl-C. It uses the Ferrite app's sign-in on the same computer, so first sign in and turn on sync for the vault in the app. It never asks for your password or recovery phrase. While the app has the vault open, the app syncs it and `ferrite sync` steps aside. `--quiet` prints only problems, `--json` is for scripts, and the exit code tells you what happened: 0 synced, 3 fix it in the app (not signed in, or the vault doesn't sync), 4 busy, 5 offline. `ferrite lsp` never syncs by itself: run `ferrite sync --watch` beside your editor to keep your notes in sync while you write.
 
 **Neovim, Helix and Emacs.** `ferrite lsp` gives your editor link, heading, tag and date completion, going to a link, backlinks, warnings about broken links, ticking off to-dos and renaming notes. The `ferrite` guide shows how to set it up in each editor.
 

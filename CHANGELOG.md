@@ -3,6 +3,33 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.17 (2026-12-13)
+
+- **Tick off to-dos from your home screen (Android).** The **Upcoming
+  to-dos** widget now has a tick box on each to-do and a **+** to add one
+  to today's note. A tick is saved in its note and synced within seconds,
+  even when Ferrite is closed; offline, it goes out later.
+- **A spark on your home screen (Android).** The new **Ferrite list**
+  widget shows one spark, like a shopping list. Tick things off, tap a
+  done item to put it back, and add items with **+**.
+- **A reminder each morning for what's due.** Turn it on in **Settings →
+  Reminders**: one notification, such as "2 due today, 3 overdue", at the
+  time you choose. On Android it comes even when Ferrite is closed; on
+  Linux and Windows, while Ferrite is open.
+- **Share to Ferrite (Android).** Share text, a link or a picture from any
+  app and choose where it goes: a spark, today's note or a new note.
+- **Live lists.** Type **/live list** in a note and give it a tag, a topic
+  or a folder: the note then shows every matching note with its open
+  to-dos, or only the to-dos. Tick them right there. The list is rebuilt
+  whenever you open the note.
+- **To-dos on a calendar.** The Todos page has a **List / Calendar**
+  switch: a month at a time, with what's due each day.
+- **`ferrite sync` for the terminal.** Sync a vault without opening the
+  app, once or continuously with `--watch`. It uses the sign-in of the
+  desktop app on the same computer. See [the guide](docs/CLI.md).
+- **Fixed:** on a computer, the `/` menu in a spark's add box sometimes
+  didn't open until you typed one more letter.
+
 ## 0.1.16 (2026-12-12)
 
 - **Overdue to-dos on Home.** Home's Upcoming list now starts with what's
