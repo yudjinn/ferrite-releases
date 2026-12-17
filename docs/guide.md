@@ -1,6 +1,6 @@
 # Ferrite guide
 
-How Ferrite works, for looking things up. This is the same text as the **Reference** page built into the app (Settings → Reference), as of version 0.1.17.
+How Ferrite works, for looking things up. This is the same text as the **Reference** page built into the app (Settings → Reference), as of version 0.1.18.
 
 ## Writing
 
@@ -78,7 +78,7 @@ for a formula on its own. **/math** and **/math block** add them. Amounts of mon
 | `- [ ]` and a space | a checkbox |
 | `>` and a space | a quote |
 
-Enter at the end of a list item starts the next one. Tab and Shift+Tab indent and outdent it.
+Enter at the end of a list item starts the next one. Tab and Shift+Tab indent and outdent it. In a numbered list, the numbers after it update by themselves when you add, remove or paste items; a list where every item has the same number stays that way. In Source mode, press Escape and then Tab to leave the text with the keyboard.
 
 **Links between notes.** Put a note's name in double brackets, like [[Welcome]]. In Live mode, typing `[[` suggests names. Pick one with Enter or Tab and the cursor waits right after the name: type `#` to pick one of that note's headings (the link then goes straight to that part of the note, like `[[Reference#Sparks]]`), `|` to show the link under other words, or press Tab to carry on after the link. `[[#` suggests the headings of the note you're in. A link to a note that doesn't exist yet offers to create it when you open it. In the panel beside each note, **Backlinks** lists the notes that link to it.
 
@@ -194,7 +194,7 @@ The sidebar has a page for each.
 
 *Upcoming to-dos* lists what's overdue (in red) and what's due today, tomorrow and over the next two weeks in the vault you have open, with the note each one is in; notes with a due date are listed too. Tap the circle next to a to-do to mark it done: it's ticked in its note and synced within seconds, even when Ferrite is closed. Without a connection it's saved on your phone and sent later. Tap **+** to add a to-do to today's note, with or without a due date. Tap a to-do's text to open its note, or the top of the widget to open the Todos page.
 
-*Ferrite list* shows one spark, like a shopping list. Pick the spark when you add the widget; to change it later, press and hold the widget and choose **Settings** (Android 12 and later). Ticked items move to **Done**; tap one there to put it back. **+** adds an item, and the title opens the spark.
+*Ferrite list* shows one spark, like a shopping list. It shows only what's still to do. Pick the spark when you add the widget; to change it later, press and hold the widget and choose **Settings** (Android 12 and later). Tap an item's circle to tick it: it's ticked in the spark straight away and leaves the widget about 3 seconds later; tap it again before then to keep it. When everything is ticked, the widget says **All done**. **+** adds an item, and the title opens the spark.
 
 Things shared with you read-only show a dot instead of a circle and can't be ticked. Both widgets update whenever Ferrite is open or syncs in the background, and move things along at midnight by themselves; if you haven't opened Ferrite for a day or more, *Upcoming to-dos* says when it was last updated. Make either as small as two squares wide or as big as a whole screen. The lists stay on your phone, in Ferrite's own storage.
 
@@ -211,9 +211,10 @@ A spark is a list that never closes: groceries, ideas for a project, things to p
 **The list.** A spark opens as a list. **Edit** at the top shows its text; **List** goes back.
 
 - **Add** an item in the box below the list and press Enter. End it with a date like `@fri` to give it one.
+- **Paste a list** into that box to add each line as an item: from a note, a web page or another app. Bullets, numbers and checkboxes are taken off; headings and lines already ticked are left out. Over 50 lines, Ferrite asks first (or pastes it all as one item). **Undo** takes the whole paste back.
 - **Swipe** an item right to tick it, left to delete it. With a mouse, drag it sideways.
 - **Drag** an item by its handle to move it. With a keyboard, Alt+Up and Alt+Down.
-- **Change an item's words**: hold it for a moment (on a phone), double-click it (with a mouse), or choose **Edit text** in its ⋯ menu. Press Enter to keep the change, or Escape to leave it as it was.
+- **Change an item's words**: hold it for a moment (on a phone), double-click it (with a mouse), or choose **Edit text** in its ⋯ menu. Press Enter to keep the change, or Escape to leave it as it was. The whole item shows while you edit it.
 - Use an item's ⋯ button for more: Edit text, Move up or down, Move to section, Move to spark, Turn into note, Delete.
 
 **Done.** A ticked item moves to **Done** at the bottom. Tick its box there to bring it back. **Clear done** (in the ⋯ menu above the list) deletes everything in Done, and you can undo it.

@@ -3,6 +3,28 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.18 (2026-12-17)
+
+- **Numbered lists keep counting.** Add, delete, cut or paste items in a
+  numbered list, or move one in or out with Tab, and the numbers after it
+  update by themselves, in Live mode and in Source. One Undo puts it all
+  back. A list that starts at another number keeps starting there.
+- **Paste a list into a spark.** Copy a few lines from a note, a web page
+  or another app and paste them into a spark's add box: each line becomes
+  its own item, with bullets, numbers and checkboxes taken off. **Undo**
+  takes the whole paste back.
+- **The Ferrite list widget keeps to what's left (Android).** It no longer
+  shows done items. A ticked item stays ticked where it is for about 3
+  seconds, then leaves; tap it again within those seconds to keep it.
+  When everything is ticked, the widget says **All done**.
+- **See the whole item while you edit it in a spark.** A long item now
+  wraps over as many lines as it needs instead of one line you had to
+  scroll through.
+- **Fixed:** typing quickly after pressing Enter in a spark's add box could
+  lose the first letters or join them to the item before.
+- In Source mode on computers and Android, Enter now continues a list and
+  Tab and Shift+Tab indent, as they already did in the browser.
+
 ## 0.1.17 (2026-12-13)
 
 - **Tick off to-dos from your home screen (Android).** The **Upcoming
