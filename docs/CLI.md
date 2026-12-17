@@ -66,7 +66,7 @@ ferrite spark undo Groceries oat     # back on the list
 ferrite note new Plan                # prints the new file; --type spark|topic, --folder Work, --open
 ferrite note open Plan               # in $VISUAL / $EDITOR; Plan:12 opens at line 12
 ferrite note path Plan               # prints the file:  nvim "$(ferrite note path Plan)"
-ferrite note show Plan               # prints the text
+ferrite note show Plan               # prints the text (--lists: with what its live lists show)
 ferrite note mv Plan "Big plan"      # renames; "Archive/" moves into a folder; links are updated
 ferrite note rm Plan                 # asks first (--yes to skip)
 
@@ -77,6 +77,7 @@ ferrite search train tickets         # titles and text, same search as the app
 ferrite tags                         # your tags; ferrite tags work: the notes with #work
 ferrite links Plan                   # the links in a note (broken ones are marked)
 ferrite backlinks Plan               # the notes that link to it
+ferrite live Plan                    # what the live lists in a note show
 ```
 
 Dates work as in the app: `@today`, `@tomorrow`, `@fri`, `@next fri`,
@@ -89,6 +90,18 @@ the app.
 Every listing takes `--json`, for scripts and editor plugins. Each todo has
 `id`, `note`, `path`, `file` (on disk), `line` (as your editor counts),
 `text`, `title` (without the date), `done`, `due` (`YYYY-MM-DD`) and `tags`.
+
+A **live list** is a ```` ```list ```` block in a note (`tag: work`,
+`topic: Gardening`, `folder: Projects`, and `show: notes`, `todos` or
+`all`). The app shows its results under the block; the note itself only
+keeps the lines you typed. `ferrite live Plan` prints what each of Plan's
+lists shows, with each to-do's id (`Alpha:3`) for `ferrite todo done`;
+`ferrite note show Plan --lists` prints the note with the results under each
+block, marked with `│` because they aren't in the file. With `--json`, each
+list has `title`, `summary`, `problem` (when the block isn't right) and
+`lines`, each with `kind` (`note`, `todo`, `more`, `empty`, `problem`),
+`text`, `indent`, `due`, `overdue`, a `target` (`path`, and for a to-do
+`line`, `text`, `done`) and a to-do's `id`.
 
 Colours are only used in a terminal, and never when `NO_COLOR` is set.
 
@@ -155,8 +168,8 @@ in `sent`, `sent_deletions`, `received`, `received_deletions` and
 `paused`, `problems` and a `message` when something went wrong. It never
 contains your sign-in or keys.
 
-`ferrite lsp` never syncs by itself; run `ferrite sync --watch` beside your
-editor if you want your notes to sync while you write.
+The language server (`ferrite lsp`, below) syncs too, while your editor is
+open: you don't need `ferrite sync --watch` beside it.
 
 ## Neovim
 
@@ -261,12 +274,84 @@ background while you edit notes in a vault, and gets:
   note and updates every link to it, as `ferrite note mv` does. Your editor
   makes the changes, so they can be undone there.
 - **Outline** of a note's headings, and finding notes by name.
+- **Live lists**: what each ```` ```list ```` block shows (see below).
+- **Syncing**: by itself while the editor is open, and **Sync now** (see
+  below).
 
 It works on what you see in the editor, saved or not, and on the vault the
 note is in (the folder with `.ferrite` in it). Other Markdown files are left
 alone.
 
+### Syncing from the editor
+
+When the vault is set to sync in the Ferrite app on this computer, the
+language server syncs it the way `ferrite sync --watch` does, with the
+app's sign-in:
+
+- shortly after your editor starts it, so changes from your other devices
+  arrive;
+- about 10 seconds after you save (at most 30 seconds after the first
+  unsaved-to-the-server change), as the app does;
+- and every minute, for changes from your other devices.
+
+**Sync now** is a code action on any note (and the `ferrite.sync`
+command): it syncs at once, shows progress where your editor shows it, and
+then says what happened (`Synced “Notes”: sent 2 changes, received 1
+change.`), or what to do (`… isn't signed in to your sync account …`,
+offline, or the app is syncing the vault right now). Notes you haven't saved
+aren't sent; Sync now names them.
+
+It never gets in the way of the app or of `ferrite sync --watch`: whoever
+is syncing the vault at the moment holds its lock and the other steps aside
+and tries again later. With no sign-in on this computer, or a vault that
+doesn't sync, the editor isn't bothered: at most one line goes to its log,
+and Sync now explains what to do.
+
+**A note open in your editor that changed on another device.** The new
+version is written to the file and your editor is told (“changed on another
+device: reload it”); your editor keeps showing what it had. Reload it to
+see the new version (`:e` in Neovim, `:reload` in Helix, `M-x revert-buffer`
+in Emacs; the Neovim and Emacs setups below reload notes you haven't changed
+by themselves). If you save what's open instead, nothing is lost: the
+version from the other device is kept next to the note as
+`Note (conflict … another device).md` and syncs too. A note you start in the
+editor syncs like one made in the app.
+
+**Turning automatic syncing off** (Sync now still works): give the server
+the setting `autoSync = false` (below, for each editor). The other settings:
+`syncInterval` (seconds between looks for other devices' changes; 60, at
+least 10), `notifications` (Ferrite's own messages for the Neovim and Emacs
+live-list setups) and `liveListDiagnostics` (Helix's inline results).
+
+### Live lists in the editor
+
+The app shows a live list's results under its block; editors can't put
+lines into a note that aren't in its file, so the server offers them in
+several ways, and nothing is ever written into your note:
+
+- **Summary** at the end of the ```` ```list ```` line (`3 notes, 5
+  to-dos`) as an inlay hint, and as a code lens in editors that show them.
+- **Hover** anywhere in the block: its results.
+- **Code actions** on the block: tick or untick its to-dos (in their own
+  notes, as the app does: in a spark the item moves to Done) and go to its
+  notes; **Show live list results**; **Update live lists**.
+- **Show live list results** opens the results of every list in the note
+  as a Markdown file, `.ferrite/live-lists/<note>.md` in the vault
+  (Ferrite's own folder: never synced and not one of your notes). It works
+  in every editor: go to definition on a line opens its note at the to-do,
+  and the code action on a to-do ticks it in its note. It follows changes
+  while it's open, and goes away when you close it; you never need to save
+  it.
+- **Inline**, under each block: Neovim and Emacs with the setups below,
+  Helix with its inline diagnostics.
+
+A to-do ticked from a list stays in it, ticked, until you open the note
+again, as in the app. **Update live lists** looks at the vault on disk
+again (for changes your editor didn't tell the server about).
+
 ### Neovim
+
+This setup hasn't been tried in Neovim yet (Helix's has). If something doesn't work, please tell us.
 
 Neovim 0.11 or newer, in `init.lua`:
 
@@ -301,6 +386,99 @@ vim.api.nvim_create_autocmd('FileType', {
 offers the code actions, and `<C-x><C-o>` completes (or your completion
 plugin does).
 
+**Live lists as lines under each block, and syncing** (Neovim 0.11 or
+newer). Use this instead of the first `vim.lsp.config` above:
+
+```lua
+local ns = vim.api.nvim_create_namespace('ferrite-live-lists')
+local lists = {} -- what each buffer's lists show, as the server last sent it
+
+local function draw(bufnr)
+  vim.api.nvim_buf_clear_namespace(bufnr, ns, 0, -1)
+  for _, list in ipairs(lists[bufnr] or {}) do
+    local lines = { { { list.title .. ' — ' .. list.summary, 'Title' } } }
+    for _, l in ipairs(list.lines) do
+      local hl = 'Normal'
+      if l.kind == 'more' or l.kind == 'empty' or (l.target and l.target.done) then hl = 'Comment'
+      elseif l.kind == 'problem' then hl = 'DiagnosticWarn'
+      elseif l.overdue then hl = 'DiagnosticError' end
+      table.insert(lines, { { '  ' .. string.rep('  ', l.indent) .. l.text, hl } })
+    end
+    local last = list.range['end'].line
+    if last < vim.api.nvim_buf_line_count(bufnr) then
+      vim.api.nvim_buf_set_extmark(bufnr, ns, last, 0, { virt_lines = lines })
+    end
+  end
+end
+
+-- Runs one of the server's commands (`ferrite.toggleTodo`, `ferrite.open`,
+-- `ferrite.sync`, `ferrite.showLiveLists`, `ferrite.updateLiveLists`).
+local function ferrite(command, args)
+  local client = vim.lsp.get_clients({ bufnr = 0, name = 'ferrite' })[1]
+  if not client then return vim.notify('Not a note of a Ferrite vault') end
+  client:request('workspace/executeCommand', { command = command, arguments = args or {} }, nil, 0)
+end
+
+-- Picks a line of the list under the cursor and runs `command` on it.
+local function pick(prompt, kinds, command)
+  local bufnr, row = vim.api.nvim_get_current_buf(), vim.api.nvim_win_get_cursor(0)[1] - 1
+  local items = {}
+  for _, list in ipairs(lists[bufnr] or {}) do
+    if row >= list.range.start.line and row <= list.range['end'].line then
+      for _, l in ipairs(list.lines) do
+        if l.target and kinds[l.kind] then table.insert(items, l) end
+      end
+    end
+  end
+  if #items == 0 then return vim.notify('Put the cursor on a ```list block') end
+  vim.ui.select(items, { prompt = prompt, format_item = function(l) return l.text end }, function(l)
+    if l then ferrite(command, { l.target }) end
+  end)
+end
+
+vim.lsp.config('ferrite', {
+  cmd = { 'ferrite', 'lsp' },
+  filetypes = { 'markdown' },
+  root_dir = function(bufnr, on_dir)
+    local root = vim.fs.root(bufnr, '.ferrite')
+    if root then on_dir(root) end
+  end,
+  -- autoSync = false turns automatic syncing off.
+  init_options = { ferrite = { notifications = true, autoSync = true } },
+  handlers = {
+    ['ferrite/liveLists'] = function(_, result)
+      local bufnr = vim.uri_to_bufnr(result.uri)
+      if vim.api.nvim_buf_is_loaded(bufnr) then
+        lists[bufnr] = result.lists
+        draw(bufnr)
+      end
+    end,
+    -- A sync changed these notes: reload the ones you haven't changed.
+    ['ferrite/filesChanged'] = function(_, result)
+      for _, uri in ipairs(result.uris) do
+        local bufnr = vim.uri_to_bufnr(uri)
+        if vim.api.nvim_buf_is_loaded(bufnr) then vim.cmd.checktime(bufnr) end
+      end
+    end,
+  },
+})
+vim.lsp.enable('ferrite')
+
+vim.keymap.set('n', '<leader>lt', function() pick('Tick or untick', { todo = true }, 'ferrite.toggleTodo') end)
+vim.keymap.set('n', '<leader>lo', function() pick('Open', { todo = true, note = true }, 'ferrite.open') end)
+vim.keymap.set('n', '<leader>lr', function() ferrite('ferrite.showLiveLists', { vim.uri_from_bufnr(0) }) end)
+vim.keymap.set('n', '<leader>lu', function() ferrite('ferrite.updateLiveLists') end)
+vim.keymap.set('n', '<leader>ls', function() ferrite('ferrite.sync') end)
+```
+
+The results show as lines under each ```` ```list ```` block (they aren't in
+the file and can't be edited). With the cursor on a block, `<leader>lt`
+picks one of its to-dos and ticks or unticks it in its own note,
+`<leader>lo` opens a note or to-do from it, `<leader>lr` opens the results
+file, `<leader>lu` updates the lists and `<leader>ls` syncs now. Notes a
+sync changed reload by themselves when you haven't changed them (Neovim's
+`autoread`, on by default).
+
 ### Helix
 
 In `~/.config/helix/languages.toml`:
@@ -317,10 +495,48 @@ language-servers = ["marksman", "ferrite"]
 
 Leave out `"marksman"` if you don't use it. `gd` goes to a link, `gr`
 lists references, `Space k` shows what a link points to, `Space r` renames,
-`Space a` offers the code actions. `hx --health markdown` shows whether
-Helix found `ferrite`.
+`Space a` offers the code actions (Sync now, ticking a list's to-dos, Show
+live list results). `hx --health markdown` shows whether Helix found
+`ferrite`.
+
+**Live lists under each block.** Helix can show a language server's hints
+between the lines ("inline diagnostics", Helix 25.01 or newer). Ask the
+server for the results as hints, and Helix to show hints inline:
+
+```toml
+# ~/.config/helix/languages.toml
+[language-server.ferrite]
+command = "ferrite"
+args = ["lsp"]
+# autoSync = false turns automatic syncing off.
+config = { ferrite = { liveListDiagnostics = true, autoSync = true } }
+```
+
+```toml
+# ~/.config/helix/config.toml
+[editor.inline-diagnostics]
+cursor-line = "hint"
+other-lines = "hint"
+```
+
+Each list's results then show under its closing ```` ``` ```` (the first 12
+lines; **Show live list results** has them all). They also count as hints:
+a dot in the gutter, and an entry in `Space d`. To tick one, use `Space a`
+on the block, or the results file. `other-lines = "hint"` shows other
+servers' hints inline too.
+
+Without `liveListDiagnostics`, turn on inlay hints to see each list's
+summary at the end of its ```` ```list ```` line (`[editor]
+lsp.display-inlay-hints = true`); Helix updates them when you edit the
+note.
+
+Helix doesn't reload a note a sync changed; `:reload` does, and Helix
+won't save over the new version without `:w!` (if you do, the other
+version is kept as a copy).
 
 ### Emacs
+
+This setup hasn't been tried in Emacs yet (Helix's has). If something doesn't work, please tell us.
 
 With Eglot (built into Emacs 29 and newer), in `init.el`:
 
@@ -346,6 +562,108 @@ With lsp-mode instead:
                     :add-on? t)))
 (add-hook 'markdown-mode-hook #'lsp-deferred)
 ```
+
+**Live lists under each block, and syncing.** This shows each list's
+results under its block (an overlay: not in the file), reloads notes a
+sync changed that you haven't changed, and adds commands. With Eglot, use
+it instead of the `eglot-server-programs` line above:
+
+```elisp
+(require 'seq)
+(defvar-local ferrite--lists nil "What this buffer's live lists show.")
+
+(defun ferrite--path (uri)
+  (if (fboundp 'eglot-uri-to-path) (eglot-uri-to-path uri)
+    (url-unhex-string (url-filename (url-generic-parse-url uri)))))
+
+(defun ferrite--draw (lists)
+  (remove-overlays (point-min) (point-max) 'ferrite-live t)
+  (setq ferrite--lists lists)
+  (seq-doseq (list lists)
+    (let ((last (plist-get (plist-get (plist-get list :range) :end) :line))
+          (text (propertize (format "%s — %s" (plist-get list :title) (plist-get list :summary))
+                            'face 'bold)))
+      (seq-doseq (l (plist-get list :lines))
+        (setq text (concat text "\n  " (make-string (* 2 (plist-get l :indent)) ?\s)
+                           (propertize (plist-get l :text) 'face
+                                       (cond ((plist-get l :overdue) 'error)
+                                             ((member (plist-get l :kind) '("more" "empty")) 'shadow)
+                                             (t 'default))))))
+      (save-excursion
+        (goto-char (point-min))
+        (forward-line last)
+        (let ((ov (make-overlay (line-end-position) (line-end-position))))
+          (overlay-put ov 'ferrite-live t)
+          (overlay-put ov 'after-string (concat "\n" text)))))))
+
+(defun ferrite--on-lists (uri lists)
+  (when-let ((buf (find-buffer-visiting (ferrite--path uri))))
+    (with-current-buffer buf (ferrite--draw lists))))
+
+(defun ferrite--on-files-changed (uris)
+  (seq-doseq (uri uris)
+    (when-let ((buf (find-buffer-visiting (ferrite--path uri))))
+      (with-current-buffer buf
+        (unless (buffer-modified-p) (revert-buffer t t t))))))
+
+(defun ferrite--command (command &rest args)
+  (let ((params (list :command command :arguments (vconcat args))))
+    (if (bound-and-true-p eglot--managed-mode)
+        (jsonrpc-request (eglot-current-server) :workspace/executeCommand params)
+      (lsp-request "workspace/executeCommand" params))))
+
+(defun ferrite--pick (prompt kinds command)
+  (let ((row (1- (line-number-at-pos))) items)
+    (seq-doseq (list ferrite--lists)
+      (let ((r (plist-get list :range)))
+        (when (<= (plist-get (plist-get r :start) :line) row (plist-get (plist-get r :end) :line))
+          (seq-doseq (l (plist-get list :lines))
+            (when (and (plist-get l :target) (member (plist-get l :kind) kinds))
+              (push (cons (plist-get l :text) (plist-get l :target)) items))))))
+    (if (null items)
+        (message "Put the cursor on a ```list block")
+      (setq items (nreverse items))
+      (ferrite--command command (cdr (assoc (completing-read prompt items nil t) items))))))
+
+(defun ferrite-list-tick () "Tick or untick a to-do of the list here." (interactive)
+  (ferrite--pick "Tick or untick: " '("todo") "ferrite.toggleTodo"))
+(defun ferrite-list-open () "Open a note or to-do of the list here." (interactive)
+  (ferrite--pick "Open: " '("todo" "note") "ferrite.open"))
+(defun ferrite-list-results () "Open the results of this note's lists." (interactive)
+  (ferrite--command "ferrite.showLiveLists" (concat "file://" (buffer-file-name))))
+(defun ferrite-sync-now () "Sync the vault now." (interactive)
+  (ferrite--command "ferrite.sync"))
+
+;; Eglot. (:autoSync :json-false) turns automatic syncing off.
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+               '((markdown-mode gfm-mode markdown-ts-mode)
+                 . ("ferrite" "lsp" :initializationOptions (:ferrite (:notifications t)))))
+  (cl-defmethod eglot-handle-notification
+    (_server (_method (eql ferrite/liveLists)) &key uri lists &allow-other-keys)
+    (ferrite--on-lists uri lists))
+  (cl-defmethod eglot-handle-notification
+    (_server (_method (eql ferrite/filesChanged)) &key uris &allow-other-keys)
+    (ferrite--on-files-changed uris)))
+```
+
+With lsp-mode, add these to the `make-lsp-client` above:
+
+```elisp
+:initialization-options (lambda () '(:ferrite (:notifications t)))
+:notification-handlers
+(ht ("ferrite/liveLists"
+     (lambda (_ params)
+       (let ((p (json-parse-string (json-serialize params) :object-type 'plist)))
+         (ferrite--on-lists (plist-get p :uri) (plist-get p :lists)))))
+    ("ferrite/filesChanged"
+     (lambda (_ params) (ferrite--on-files-changed (gethash "uris" params)))))
+```
+
+`M-x ferrite-list-tick` (with the point on a block) ticks or unticks one of
+its to-dos in its own note, `ferrite-list-open` opens one of its notes or
+to-dos, `ferrite-list-results` opens the results file and
+`ferrite-sync-now` syncs now. Bind them to keys you like.
 
 ## Tab completion
 

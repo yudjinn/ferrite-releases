@@ -1,6 +1,6 @@
 # Ferrite guide
 
-How Ferrite works, for looking things up. This is the same text as the **Reference** page built into the app (Settings → Reference), as of version 0.1.18.
+How Ferrite works, for looking things up. This is the same text as the **Reference** page built into the app (Settings → Reference), as of version 0.1.19.
 
 ## Writing
 
@@ -392,9 +392,9 @@ For problems that aren't crashes (sync seemed stuck, something looks wrong), ope
 - `ferrite note new Plan`, `ferrite note open Plan`, `ferrite note mv Plan "Big plan"` (links are updated), and `ferrite daily` for today's daily note.
 - Tab completes note, spark and tag names in bash, zsh and fish. Add `--json` for scripts.
 
-**Sync from the terminal.** `ferrite sync` syncs the vault (and the shared folders in it) with your sync account, then stops; `ferrite sync --watch` keeps syncing until you press Ctrl-C. It uses the Ferrite app's sign-in on the same computer, so first sign in and turn on sync for the vault in the app. It never asks for your password or recovery phrase. While the app has the vault open, the app syncs it and `ferrite sync` steps aside. `--quiet` prints only problems, `--json` is for scripts, and the exit code tells you what happened: 0 synced, 3 fix it in the app (not signed in, or the vault doesn't sync), 4 busy, 5 offline. `ferrite lsp` never syncs by itself: run `ferrite sync --watch` beside your editor to keep your notes in sync while you write.
+**Sync from the terminal.** `ferrite sync` syncs the vault (and the shared folders in it) with your sync account, then stops; `ferrite sync --watch` keeps syncing until you press Ctrl-C. It uses the Ferrite app's sign-in on the same computer, so first sign in and turn on sync for the vault in the app. It never asks for your password or recovery phrase. While the app has the vault open, the app syncs it and `ferrite sync` steps aside. `--quiet` prints only problems, `--json` is for scripts, and the exit code tells you what happened: 0 synced, 3 fix it in the app (not signed in, or the vault doesn't sync), 4 busy, 5 offline. `ferrite lsp` syncs too while your editor is open (shortly after you save, and every minute), and has a **Sync now** action; you can turn the automatic part off in your editor's settings.
 
-**Neovim, Helix and Emacs.** `ferrite lsp` gives your editor link, heading, tag and date completion, going to a link, backlinks, warnings about broken links, ticking off to-dos and renaming notes. The `ferrite` guide shows how to set it up in each editor.
+**Neovim, Helix and Emacs.** `ferrite lsp` gives your editor link, heading, tag and date completion, going to a link, backlinks, warnings about broken links, ticking off to-dos and renaming notes. Live lists show their results in the editor too, and `ferrite live Plan` prints them in the terminal. The `ferrite` guide shows how to set it up in each editor.
 
 ## Under the hood
 

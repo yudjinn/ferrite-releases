@@ -3,6 +3,23 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.19 (2026-12-17)
+
+- **Your code editor syncs your notes.** The `ferrite` language server
+  (for Neovim, Helix, Emacs and other code editors) now syncs the vault
+  while your editor is open, using the Ferrite app's sign-in on the same
+  computer: shortly after you save, and every minute for changes from your
+  other devices. **Sync now** syncs at once and tells you what happened.
+  You can turn the automatic part off in your editor's settings. If a note
+  you have open changes on another device, the editor tells you, and
+  nothing you typed is lost.
+- **Live lists in the terminal and in code editors.** `ferrite live Plan`
+  prints what the live lists in a note show. In a code editor, each list
+  shows a summary and its results (right under the list in Neovim, Emacs
+  and Helix), with a page where you can tick to-dos and jump to notes.
+  Ticking a to-do there ticks it in its own note. See
+  [the guide](docs/CLI.md).
+
 ## 0.1.18 (2026-12-17)
 
 - **Numbered lists keep counting.** Add, delete, cut or paste items in a
