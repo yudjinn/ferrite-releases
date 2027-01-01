@@ -1,6 +1,6 @@
 # Ferrite guide
 
-How Ferrite works, for looking things up. This is the same text as the **Reference** page built into the app (Settings → Reference), as of version 0.1.19.
+How Ferrite works, for looking things up. This is the same text as the **Reference** page built into the app (Settings → Reference), as of version 0.1.20.
 
 ## Writing
 
@@ -194,7 +194,7 @@ The sidebar has a page for each.
 
 *Upcoming to-dos* lists what's overdue (in red) and what's due today, tomorrow and over the next two weeks in the vault you have open, with the note each one is in; notes with a due date are listed too. Tap the circle next to a to-do to mark it done: it's ticked in its note and synced within seconds, even when Ferrite is closed. Without a connection it's saved on your phone and sent later. Tap **+** to add a to-do to today's note, with or without a due date. Tap a to-do's text to open its note, or the top of the widget to open the Todos page.
 
-*Ferrite list* shows one spark, like a shopping list. It shows only what's still to do. Pick the spark when you add the widget; to change it later, press and hold the widget and choose **Settings** (Android 12 and later). Tap an item's circle to tick it: it's ticked in the spark straight away and leaves the widget about 3 seconds later; tap it again before then to keep it. When everything is ticked, the widget says **All done**. **+** adds an item, and the title opens the spark.
+*Ferrite list* shows one spark, like a shopping list. It shows only what's still to do. Pick the spark when you add the widget; to change it later, press and hold the widget and choose **Settings** (Android 12 and later). Tap an item's circle to tick it: it's ticked in the spark straight away and leaves the widget about 3 seconds later; tap it again before then to keep it. When everything is ticked, the widget says **All done**. **+** adds an item: it suggests items from Done as you type, and tapping one brings it back instead of adding it twice. The title opens the spark.
 
 Things shared with you read-only show a dot instead of a circle and can't be ticked. Both widgets update whenever Ferrite is open or syncs in the background, and move things along at midnight by themselves; if you haven't opened Ferrite for a day or more, *Upcoming to-dos* says when it was last updated. Make either as small as two squares wide or as big as a whole screen. The lists stay on your phone, in Ferrite's own storage.
 

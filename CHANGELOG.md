@@ -3,6 +3,17 @@
 What changed in each release of Ferrite, newest first. Inside the app, the
 full list is under Settings → Changelog.
 
+## 0.1.20 (2027-01-01)
+
+- **Adding from a widget no longer waits for a sync (Android).** If
+  Ferrite was syncing in the background when you tapped **+** or ticked an
+  item, the change waited until that sync ended, which could take minutes
+  on a poor connection. Now the item shows on the list widget straight
+  away, and the sync is interrupted to save it and send it.
+- **The list widget's + brings back done items (Android).** As you type,
+  it suggests matching items from the spark's **Done** section, like the
+  add box in the app. Tap one to put it back on the list.
+
 ## 0.1.19 (2026-12-17)
 
 - **Your code editor syncs your notes.** The `ferrite` language server
