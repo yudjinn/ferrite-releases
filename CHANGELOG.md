@@ -1,7 +1,38 @@
 # Changelog
 
 What changed in each release of Ferrite, newest first. Inside the app, the
-full list is under Settings → Changelog.
+full list is under Settings → Help and about → What's new.
+
+## 0.1.21 (2027-01-02)
+
+Ferrite has a new look, and most things are quicker to reach.
+
+- **New themes: Ember and Ember Dark.** Warm paper and orange by day, deep
+  blue and orange by night. If you chose a theme before, it stays. Settings
+  has a page for the look now: pick a theme by its picture, and a reading
+  font for your notes.
+- **Home is about today**: what's overdue, what's due today, and the to-dos
+  in today's note, then the sparks and notes you used last. It also brings
+  back to-dos you left open last month.
+- **Sparks feel better to use.** Tick several items in a row: they glow,
+  stay put, and leave together a moment later. Tap an item to edit it, hold
+  it to drag it, swipe it to tick or delete it. **+** adds items one after
+  another or a whole pasted list, and you can drag it to the place where the
+  item should go.
+- **Write things down with +** on Home, Todos and Sparks. It goes to today's
+  note unless you pick a spark, and **Change** and **Undo** are right there
+  afterwards. This replaces the Inbox; a spark that was your Inbox keeps
+  everything in it.
+- **A calmer note page.** The title, then your text. Write, Read only and
+  Markdown (they were Live, Preview and Source) are in the **⋯** menu. Notes
+  no longer sit on a sheet; you can turn that back on in Settings → Look.
+- **Find or do anything** (Ctrl+K, or the magnifier): one box for notes, the
+  text in them, actions and settings.
+- **A simpler menu**: Home, Sparks and Todos first, the rest behind one row.
+  On a phone, swipe right anywhere on a page to open it.
+- **Settings save as you change them**, on pages that say what's in them.
+- **Keys for lists**: j and k to move, x to tick, i to edit, o to add, and
+  **?** to see them all.
 
 ## 0.1.20 (2027-01-01)
 

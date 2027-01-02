@@ -49,9 +49,8 @@ else installed).
 ```sh
 ferrite todo                         # open todos, grouped like the Todos page
 ferrite todo --due today             # also: overdue, week, none; --tag work; --note Plan; --done
-ferrite todo add call the bank @fri  # into your Inbox spark (else today's daily note)
-ferrite todo add --today stretch     # into today's daily note
-ferrite todo add --note Plan fix the intro @tomorrow
+ferrite todo add call the bank @fri  # into today's daily note
+ferrite todo add --note Plan fix the intro @tomorrow  # into that note or spark
 ferrite todo done call the bank      # or: ferrite todo done Plan:7
 ferrite todo undo                    # puts back the todo you ticked last
 
@@ -121,7 +120,7 @@ script.
 **It uses the desktop app's sign-in on this computer.** There's no
 signing in in the terminal, and it never asks for your password or
 recovery phrase. So first, in the Ferrite app on the same computer: sign
-in (Settings → Account), and turn on sync for the vault. That's all: from
+in (Settings → Account and sync), and turn on sync for the vault. That's all: from
 then on `ferrite sync` syncs that vault folder. If the app isn't signed in,
 or the vault doesn't sync with the account the app is signed in to,
 `ferrite sync` says so and changes nothing. (Without the desktop app on the

@@ -9,8 +9,7 @@ This repository holds Ferrite's **downloads**, its **guide** and its
 
 ## What it does
 
-- **Write** in Live mode, where formatting shows as you type, or in Source,
-  Split or Preview. Tables, checkboxes, pictures, PDFs, code and diagrams.
+- **Write** with formatting that shows as you type, or in plain Markdown. Tables, checkboxes, pictures, PDFs, code and diagrams.
 - **Connect** notes with `[[links]]`, backlinks, tags and topics.
 - **To-dos and dates**: any checkbox in any note is a to-do; give it a date
   with `@fri` or `@dec 3` and it shows up on the day.

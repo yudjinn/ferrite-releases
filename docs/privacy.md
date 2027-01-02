@@ -30,15 +30,16 @@ when an app is too old for it. The server doesn't keep it.
 The desktop app looks for new versions once a day and when it starts, on
 GitHub, where the downloads are, never on your sync server. GitHub sees your
 computer's IP address and the app's version when it checks; nothing about
-your account or your notes is sent. Settings → Updates turns the check off.
+your account or your notes is sent. Settings → Help and about
+turns the check off.
 The Android app doesn't check by itself.
 
 ## Embedded players
 
 A YouTube, Vimeo, Spotify or OpenStreetMap link on a line of its own shows
 as a player in your note. Nothing is loaded from that service until you tap
-**Load player** (or turn on Settings → Load embedded players automatically,
-on that device). Once a player loads, that service sees your IP address and
+**Load player** (or turn on Settings → Writing → Load embedded players
+automatically, on that device). Once a player loads, that service sees your IP address and
 what you play, under its own privacy policy. The app keeps no cookies for
 players, uses YouTube's no-cookie player and asks Vimeo not to track you.
 
@@ -70,7 +71,7 @@ text of your notes, the names of notes, folders or vaults, tags, email
 addresses, passwords, recovery phrases or keys: names and quoted text are
 replaced by short random codes before anything is saved.
 
-"Copy diagnostic log" in Settings → About copies the same kind of
+"Copy diagnostic log" in Settings → Help and about copies the same kind of
 information when there was no crash, for you to paste into an email if you
 like.
 
@@ -97,20 +98,19 @@ Each of these happens in the app, at once:
 - **A note, picture or folder:** delete it in the app. The server keeps its
   earlier versions, encrypted, so Recently deleted can bring it back for
   about 90 days. To remove those versions at once, use Free up space (below).
-- **Earlier versions of your files:** Settings → Account → Account and sync…
+- **Earlier versions of your files:** Settings → Account and sync
   → Storage and usage → Free up space. It clears version history, including
   that of deleted files, for good; your current files stay.
-- **A whole vault:** Settings → Account → Account and sync… → Sharing… →
-  Delete vault…. It deletes the vault from the server, with all its files and
+- **A whole vault:** in your list of vaults, the vault's ⋯ → Delete for
+  everyone…. It deletes the vault from the server, with all its files and
   their history; you choose whether your devices keep the notes.
-- **A device:** Settings → Account → Account and sync… → Manage devices, then
-  sign it out. Its name and id are deleted from your account.
+- **A device:** Settings → Account and sync → Devices, then sign it out. Its name and id are deleted from your account.
 
 Copies in the server's backups are gone within 14 days.
 
 ## Deleting your account
 
-Settings → Account → Account and sync… → Delete account… deletes your
+Settings → Account and sync → Delete account deletes your
 account, every vault you own with its stored files and their history, and
 your devices and sign-ins. It happens at once and can't be undone. Notes on
 your own devices stay there. A vault you own that other people are in has to

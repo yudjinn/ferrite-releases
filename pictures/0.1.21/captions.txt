@@ -1,0 +1,4 @@
+look.png    | The new look: Home and a note, in Ember and Ember Dark
+ticking.gif | Tick several things in a row; they leave together a moment later
+add.gif     | Write something down with +, then change where it goes or undo it
+find.gif    | Find or do anything: notes, actions and settings in one box
